@@ -7,7 +7,6 @@ import {
   X, Zap, TrendingUp, Star
 } from "lucide-react";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
-import phoneMockup from "@/assets/phone-mockup.png";
 
 /* ─── Live Chat replay animation ─────────────────────────────────────────── */
 type ChatMsg = { from: "parent" | "ai"; text: string; time: string };
@@ -628,7 +627,7 @@ function MobileAppSection() {
             <CTAButton label="Tải app miễn phí" />
           </motion.div>
 
-          {/* Phone mockup — real device image */}
+          {/* Phone mockup — CSS frame + app screen */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -636,16 +635,62 @@ function MobileAppSection() {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="flex justify-center"
           >
-            <div className="relative flex items-center justify-center">
-              {/* Glow beneath phone */}
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-52 h-12 bg-primary/15 blur-2xl rounded-full" />
-              <motion.img
-                src={phoneMockup}
-                alt="TopID App trên điện thoại"
-                className="relative z-10 w-[280px] drop-shadow-2xl"
+            <div className="relative flex items-center justify-center py-8">
+              {/* Glow beneath */}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-44 h-8 bg-primary/20 blur-2xl rounded-full" />
+
+              {/* Badge top-left */}
+              <motion.div
+                className="absolute -left-10 top-16 z-20 bg-white rounded-2xl shadow-xl px-3.5 py-2 flex items-center gap-2 border border-slate-100 text-sm font-semibold text-slate-700 whitespace-nowrap"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <span className="w-2.5 h-2.5 rounded-full bg-green-400 shrink-0" />
+                10.368 Leads
+              </motion.div>
+
+              {/* Badge bottom-right */}
+              <motion.div
+                className="absolute -right-8 bottom-20 z-20 bg-white rounded-2xl shadow-xl px-3.5 py-2 flex items-center gap-2 border border-slate-100 text-sm font-semibold text-slate-700 whitespace-nowrap"
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+              >
+                <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0" />
+                Gọi ngay từ app
+              </motion.div>
+
+              {/* Phone frame */}
+              <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              />
+                className="relative z-10 w-[230px] bg-slate-950 rounded-[2.8rem] p-[3px] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.07)]"
+              >
+                {/* Side buttons */}
+                <div className="absolute -left-[3px] top-20 w-[3px] h-8 bg-slate-700 rounded-l-sm" />
+                <div className="absolute -left-[3px] top-32 w-[3px] h-8 bg-slate-700 rounded-l-sm" />
+                <div className="absolute -right-[3px] top-24 w-[3px] h-12 bg-slate-700 rounded-r-sm" />
+
+                {/* Screen */}
+                <div className="bg-white rounded-[2.6rem] overflow-hidden">
+                  {/* Status bar */}
+                  <div className="bg-slate-950 flex items-center justify-center pt-3 pb-1.5">
+                    <div className="w-20 h-5 bg-slate-950 rounded-full flex items-center justify-center gap-1.5">
+                      <div className="w-1.5 h-1.5 rounded-full bg-slate-700" />
+                      <div className="w-3 h-3 rounded-full bg-slate-700" />
+                    </div>
+                  </div>
+                  {/* App screenshot */}
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/app-screen-crm.png`}
+                    alt="TopID App màn hình"
+                    className="w-full object-cover"
+                  />
+                  {/* Home indicator */}
+                  <div className="bg-white flex justify-center py-2">
+                    <div className="w-20 h-1 bg-slate-300 rounded-full" />
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </motion.div>
         </div>
