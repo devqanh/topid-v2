@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, PlayCircle, X } from "lucide-react";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
 
 function VideoModal({ onClose }: { onClose: () => void }) {
   return (
@@ -42,6 +43,7 @@ function VideoModal({ onClose }: { onClose: () => void }) {
 
 export default function Hero() {
   const [showVideo, setShowVideo] = useState(false);
+  const isDesktop = useIsDesktop();
 
   const handlePrimaryCTA = () => window.open("https://topid.vn/#cta", "_blank");
 
@@ -133,44 +135,64 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
               className="relative lg:ml-10"
             >
-              <div className="relative rounded-2xl bg-white shadow-2xl shadow-orange-900/10 border border-orange-100/50 overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-white/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                <img
-                  src={`${import.meta.env.BASE_URL}images/dashboard-real.png`}
-                  alt="TopID Dashboard thực tế"
-                  className="w-full h-auto object-cover object-top transform group-hover:scale-[1.02] transition-transform duration-700"
-                />
-              </div>
-
+              {/* Floating bob — desktop only */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1, duration: 0.5 }}
-                className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-orange-100 flex items-center gap-4"
+                animate={isDesktop ? { y: [0, -12, 0] } : {}}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               >
-                <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-primary font-bold text-xl">
-                  +25%
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-foreground">Tăng trưởng doanh thu</p>
-                  <p className="text-xs text-muted-foreground">Sau 3 tháng sử dụng</p>
+                <div className="relative rounded-2xl bg-white shadow-2xl shadow-orange-900/10 border border-orange-100/50 overflow-hidden group">
+                  <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-white/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/dashboard-real.png`}
+                    alt="TopID Dashboard thực tế"
+                    className="w-full h-auto object-cover object-top transform group-hover:scale-[1.02] transition-transform duration-700"
+                  />
                 </div>
               </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2, duration: 0.5 }}
-                className="absolute -top-4 -right-4 bg-white p-3 rounded-xl shadow-lg border border-orange-100 flex items-center gap-3"
-              >
-                <div className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center">
-                  <CheckCircle2 className="w-5 h-5 text-green-500" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-foreground">7,680+</p>
-                  <p className="text-xs text-muted-foreground">Học viên đang quản lý</p>
-                </div>
-              </motion.div>
+              {/* Floating badges — desktop only */}
+              {isDesktop && (
+                <>
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1, duration: 0.5 }}
+                    className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-orange-100 flex items-center gap-4"
+                    style={{ y: 0 }}
+                  >
+                    <motion.div
+                      animate={{ scale: [1, 1.08, 1] }}
+                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                      className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-primary font-bold text-xl"
+                    >
+                      +25%
+                    </motion.div>
+                    <div>
+                      <p className="text-sm font-bold text-foreground">Tăng trưởng doanh thu</p>
+                      <p className="text-xs text-muted-foreground">Sau 3 tháng sử dụng</p>
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.2, duration: 0.5 }}
+                    className="absolute -top-4 -right-4 bg-white p-3 rounded-xl shadow-lg border border-orange-100 flex items-center gap-3"
+                  >
+                    <motion.div
+                      animate={{ rotate: [0, 360] }}
+                      transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                      className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center"
+                    >
+                      <CheckCircle2 className="w-5 h-5 text-green-500" />
+                    </motion.div>
+                    <div>
+                      <p className="text-xs font-bold text-foreground">7,680+</p>
+                      <p className="text-xs text-muted-foreground">Học viên đang quản lý</p>
+                    </div>
+                  </motion.div>
+                </>
+              )}
             </motion.div>
 
           </div>

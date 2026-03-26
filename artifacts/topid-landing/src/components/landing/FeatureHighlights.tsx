@@ -1,10 +1,75 @@
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   GraduationCap, Clock, CheckCircle2, ArrowRight,
   Brain, MessageCircle, Phone, Smartphone,
   X, Zap, TrendingUp, Star
 } from "lucide-react";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
+
+/* ─── Animated step flow ─────────────────────────────────────────────────── */
+function AnimatedSteps({ steps }: { steps: { icon: React.ElementType; label: string; sub: string }[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const isDesktop = useIsDesktop();
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      className="bg-slate-50 rounded-2xl p-8 mb-10"
+    >
+      <p className="text-center font-bold text-foreground mb-8 text-lg">Quy trình chỉ 5 bước đơn giản</p>
+      <div className="flex flex-wrap justify-center gap-0">
+        {steps.map((step, i) => (
+          <div key={i} className="flex items-center">
+            <motion.div
+              className="flex flex-col items-center text-center w-32"
+              initial={isDesktop ? { opacity: 0, scale: 0.6 } : {}}
+              animate={inView && isDesktop ? { opacity: 1, scale: 1 } : isDesktop ? {} : { opacity: 1, scale: 1 }}
+              transition={{ delay: i * 0.18, duration: 0.4, type: "spring", stiffness: 260, damping: 20 }}
+            >
+              <motion.div
+                className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 relative"
+                animate={inView && isDesktop ? { backgroundColor: ["rgba(249,115,22,0.1)", "rgba(249,115,22,0.25)", "rgba(249,115,22,0.1)"] } : {}}
+                transition={{ delay: i * 0.18 + 0.4, duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <step.icon className="w-6 h-6 text-primary" />
+                {/* Ripple ring — desktop only */}
+                {isDesktop && inView && (
+                  <motion.div
+                    className="absolute inset-0 rounded-full border-2 border-primary/30"
+                    initial={{ scale: 1, opacity: 0.8 }}
+                    animate={{ scale: 1.7, opacity: 0 }}
+                    transition={{ delay: i * 0.18 + 0.5, duration: 1.2, repeat: Infinity, ease: "easeOut" }}
+                  />
+                )}
+              </motion.div>
+              <p className="font-bold text-sm text-foreground">{step.label}</p>
+              <p className="text-xs text-muted-foreground mt-1">{step.sub}</p>
+            </motion.div>
+
+            {i < steps.length - 1 && (
+              <motion.div
+                initial={isDesktop ? { opacity: 0, scaleX: 0 } : {}}
+                animate={inView && isDesktop ? { opacity: 1, scaleX: 1 } : isDesktop ? {} : { opacity: 1 }}
+                transition={{ delay: i * 0.18 + 0.25, duration: 0.3 }}
+                style={{ originX: 0 }}
+                className="mx-1 mb-6 shrink-0"
+              >
+                <ArrowRight className="w-5 h-5 text-primary/50" />
+              </motion.div>
+            )}
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
 
 const CTAButton = ({ label = "Dùng thử miễn phí" }: { label?: string }) => (
   <Button
@@ -120,32 +185,8 @@ function ExamSection() {
           </motion.div>
         </div>
 
-        {/* 5-step flow */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="bg-slate-50 rounded-2xl p-8 mb-10"
-        >
-          <p className="text-center font-bold text-foreground mb-8 text-lg">Quy trình chỉ 5 bước đơn giản</p>
-          <div className="flex flex-wrap justify-center gap-0">
-            {steps.map((step, i) => (
-              <div key={i} className="flex items-center">
-                <div className="flex flex-col items-center text-center w-32">
-                  <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3">
-                    <step.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <p className="font-bold text-sm text-foreground">{step.label}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{step.sub}</p>
-                </div>
-                {i < steps.length - 1 && (
-                  <ArrowRight className="w-5 h-5 text-primary/30 mx-1 mb-6 shrink-0" />
-                )}
-              </div>
-            ))}
-          </div>
-        </motion.div>
+        {/* 5-step flow — animated */}
+        <AnimatedSteps steps={steps} />
 
         <div className="text-center">
           <CTAButton label="Xem demo chấm thi tự động" />
