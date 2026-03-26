@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone } from "lucide-react";
+import { Phone, ChevronRight } from "lucide-react";
 
 function ZaloIcon({ className }: { className?: string }) {
   return (
@@ -136,7 +136,7 @@ export default function StickyCall() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.5, y: 40 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            className="fixed bottom-6 right-6 z-50 flex flex-col gap-3"
+            className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex flex-col gap-3"
           >
             {/* Zalo */}
             <StickyButton
@@ -166,6 +166,31 @@ export default function StickyCall() {
                 <Phone className="w-6 h-6" fill="white" />
               </span>
             </StickyButton>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile-only sticky CTA bar */}
+      <AnimatePresence>
+        {visible && (
+          <motion.div
+            initial={{ y: 80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 80, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 300, damping: 28, delay: 0.1 }}
+            className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pb-4 pt-2"
+            style={{ background: "linear-gradient(to top, rgba(255,255,255,0.98) 70%, transparent)" }}
+          >
+            <button
+              onClick={() => {
+                const el = document.getElementById("cta");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="w-full flex items-center justify-center gap-2 bg-primary text-white font-bold text-base py-4 rounded-2xl shadow-[0_4px_24px_0_rgba(249,115,22,0.45)] active:scale-95 transition-transform"
+            >
+              <span>Dùng thử miễn phí ngay</span>
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
