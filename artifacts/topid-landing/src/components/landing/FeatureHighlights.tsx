@@ -51,12 +51,12 @@ function ExamSection() {
           transition={{ duration: 0.55 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="inline-block bg-blue-50 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-widest">
+          <span className="inline-block bg-orange-50 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-widest">
             Tính năng nổi bật
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4">
             Chấm thi trắc nghiệm:{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">
               Từ 3 tiếng xuống còn 3 giây
             </span>
           </h2>
@@ -180,7 +180,7 @@ function AIChatbotSection() {
   ];
 
   return (
-    <section className="py-24 bg-gradient-to-br from-slate-900 to-blue-950 text-white overflow-hidden">
+    <section className="py-24 bg-gradient-to-br from-slate-900 to-gray-950 text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -189,12 +189,12 @@ function AIChatbotSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
           >
-            <span className="inline-block bg-white/10 border border-white/20 text-blue-200 text-xs font-bold px-3 py-1 rounded-full mb-5 uppercase tracking-widest">
+            <span className="inline-block bg-white/10 border border-white/20 text-orange-200 text-xs font-bold px-3 py-1 rounded-full mb-5 uppercase tracking-widest">
               AI-Powered
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
               AI Chatbot —{" "}
-              <span className="text-blue-300">Trợ lý tư vấn 24/7</span>
+              <span className="text-orange-300">Trợ lý tư vấn 24/7</span>
             </h2>
             <p className="text-slate-300 text-lg mb-8">
               Trung tâm tự <strong className="text-white">đào tạo AI theo kịch bản riêng</strong> để chatbot tư vấn chuyên nghiệp như nhân viên thật. Phụ huynh nhắn tin lúc <strong className="text-white">nửa đêm</strong> vẫn được trả lời ngay.
@@ -202,7 +202,7 @@ function AIChatbotSection() {
             <ul className="space-y-3 mb-10">
               {features.map((f, i) => (
                 <li key={i} className="flex items-start gap-3 text-sm text-slate-300">
-                  <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-orange-300 shrink-0 mt-0.5" />
                   {f}
                 </li>
               ))}
@@ -224,7 +224,7 @@ function AIChatbotSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="bg-white rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/40"
+            className="bg-white rounded-2xl overflow-hidden shadow-2xl shadow-slate-900/30"
           >
             <div className="bg-green-500 px-4 py-3 flex items-center gap-3">
               <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
@@ -302,12 +302,12 @@ function CallCenterSection() {
                 ))}
               </div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="flex-1 h-0.5 bg-gradient-to-r from-blue-500/0 via-blue-500 to-blue-500/0" />
-                <ArrowRight className="w-4 h-4 text-blue-400" />
+                <div className="flex-1 h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0" />
+                <ArrowRight className="w-4 h-4 text-primary" />
               </div>
               <div className="bg-primary rounded-xl p-4 text-center mb-6">
                 <p className="font-extrabold text-white">Tổng đài TopID duy nhất</p>
-                <p className="text-blue-100 text-xs mt-1">Hotline chung toàn trung tâm</p>
+                <p className="text-orange-100 text-xs mt-1">Hotline chung toàn trung tâm</p>
               </div>
               {/* Incoming call */}
               <div className="bg-slate-800 rounded-xl p-4 border border-green-500/30">
@@ -328,7 +328,7 @@ function CallCenterSection() {
               <div className="grid grid-cols-3 gap-3 mt-4 text-center">
                 {[["Nhiều số", "Đấu nối"], ["100%", "Ghi âm"], ["24/7", "Lưu trữ"]].map(([v, l], i) => (
                   <div key={i}>
-                    <div className="text-lg font-extrabold text-blue-400">{v}</div>
+                    <div className="text-lg font-extrabold text-primary">{v}</div>
                     <div className="text-xs text-slate-500">{l}</div>
                   </div>
                 ))}
@@ -342,12 +342,12 @@ function CallCenterSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
           >
-            <span className="inline-block bg-blue-50 text-primary text-xs font-bold px-3 py-1 rounded-full mb-5 uppercase tracking-widest">
+            <span className="inline-block bg-orange-50 text-primary text-xs font-bold px-3 py-1 rounded-full mb-5 uppercase tracking-widest">
               Tính năng mới
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4 leading-tight">
               Tổng đài CRM{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">
                 chuyên nghiệp
               </span>
             </h2>
@@ -397,12 +397,12 @@ function MobileAppSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
           >
-            <span className="inline-block bg-blue-50 text-primary text-xs font-bold px-3 py-1 rounded-full mb-5 uppercase tracking-widest">
+            <span className="inline-block bg-orange-50 text-primary text-xs font-bold px-3 py-1 rounded-full mb-5 uppercase tracking-widest">
               Mobile App
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4 leading-tight">
               App TopID trên{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">
                 Android & iOS
               </span>
             </h2>
@@ -432,14 +432,14 @@ function MobileAppSection() {
               <div className="bg-white rounded-[2rem] overflow-hidden">
                 {/* Status bar */}
                 <div className="bg-primary px-5 pt-4 pb-3">
-                  <p className="text-xs text-blue-100">9:41</p>
+                  <p className="text-xs text-orange-100">9:41</p>
                   <div className="flex items-center gap-2 mt-1">
                     <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
                       <Star className="w-4 h-4 text-white" />
                     </div>
                     <div>
                       <p className="text-white font-bold text-sm">TopID</p>
-                      <p className="text-blue-100 text-xs">Trung tâm Anh ngữ ABC</p>
+                      <p className="text-orange-100 text-xs">Trung tâm Anh ngữ ABC</p>
                     </div>
                   </div>
                 </div>

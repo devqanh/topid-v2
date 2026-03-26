@@ -26,7 +26,7 @@ export default function Stats() {
               <div className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-2 drop-shadow-md">
                 {stat.value}
               </div>
-              <div className="text-blue-100 font-medium text-sm md:text-base">
+              <div className="text-orange-100 font-medium text-sm md:text-base">
                 {stat.label}
               </div>
             </motion.div>

@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -8,51 +8,41 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           
           <div className="space-y-6">
-            <Link href="/" className="flex items-center gap-2 group">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/logo-icon.png`} 
-                alt="TopID Logo" 
-                className="w-8 h-8 object-contain brightness-0 invert"
+            <Link href="/" className="flex items-center group">
+              <img
+                src="https://topid.vn/assets/logodone-Ct7o_WP3.png"
+                alt="TopID Logo"
+                className="h-9 w-auto object-contain brightness-0 invert group-hover:scale-105 transition-transform duration-300"
               />
-              <span className="font-display font-bold text-2xl tracking-tight text-white">
-                Top<span className="text-primary">ID</span>
-              </span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
-              Phần mềm quản lý trung tâm toàn diện số 1 Việt Nam. Giúp bạn số hóa quy trình, tối ưu vận hành và tăng trưởng doanh thu vượt bậc.
+              Phần mềm quản lý trung tâm toàn diện dành riêng cho các trung tâm đào tạo thế hệ mới. Tự động hóa 80% quy trình vận hành.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
-                <Linkedin className="w-5 h-5" />
-              </a>
+              {[Facebook, Instagram, Linkedin].map((Icon, i) => (
+                <a key={i} href="https://topid.vn" target="_blank" rel="noreferrer"
+                  className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
+                  <Icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
 
           <div>
             <h4 className="text-white font-semibold mb-6">Giải pháp</h4>
             <ul className="space-y-4">
-              <li><a href="#" className="hover:text-white transition-colors">Trung tâm Tiếng Anh</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Trung tâm Năng khiếu</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Trung tâm Gia sư</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Trung tâm Yoga & Fitness</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Doanh nghiệp Đào tạo</a></li>
+              {["Trung tâm Tiếng Anh", "Trung tâm Năng khiếu", "Trung tâm Gia sư", "Trung tâm Yoga & Fitness", "Doanh nghiệp Đào tạo"].map((item) => (
+                <li key={item}><a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors text-sm">{item}</a></li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-6">Công ty</h4>
+            <h4 className="text-white font-semibold mb-6">Sản phẩm</h4>
             <ul className="space-y-4">
-              <li><a href="#" className="hover:text-white transition-colors">Về chúng tôi</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Tuyển dụng</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Blog & Tin tức</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Khách hàng</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Bảng giá</a></li>
+              {["Tính năng", "AI Chatbot", "Tổng đài CRM", "App Mobile", "Chấm thi tự động"].map((item) => (
+                <li key={item}><a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors text-sm">{item}</a></li>
+              ))}
             </ul>
           </div>
 
@@ -61,15 +51,15 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span>1900 1234 (Hỗ trợ 24/7)</span>
+                <span className="text-sm">Hỗ trợ tư vấn 1-1 miễn phí</span>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span>hotro@topid.vn</span>
+                <a href="mailto:hotro@topid.vn" className="text-sm hover:text-white transition-colors">hotro@topid.vn</a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span>Tòa nhà Vincom Center, 72 Lê Thánh Tôn, Quận 1, TP. HCM</span>
+                <span className="text-sm">Việt Nam</span>
               </li>
             </ul>
           </div>
@@ -81,8 +71,8 @@ export default function Footer() {
             © {new Date().getFullYear()} TopID.vn. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-slate-500">
-            <a href="#" className="hover:text-white transition-colors">Chính sách bảo mật</a>
-            <a href="#" className="hover:text-white transition-colors">Điều khoản sử dụng</a>
+            <a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Chính sách bảo mật</a>
+            <a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Điều khoản sử dụng</a>
           </div>
         </div>
       </div>

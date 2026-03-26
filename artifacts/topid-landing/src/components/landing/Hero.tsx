@@ -3,19 +3,14 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, PlayCircle } from "lucide-react";
 
 export default function Hero() {
-  const handlePrimaryCTA = () => {
-    window.open("https://topid.vn/#cta", "_blank");
-  };
-
-  const handleSecondaryCTA = () => {
-    window.open("https://www.youtube.com/watch?v=o2zI19DfqKY", "_blank");
-  };
+  const handlePrimaryCTA = () => window.open("https://topid.vn/#cta", "_blank");
+  const handleSecondaryCTA = () => window.open("https://www.youtube.com/watch?v=o2zI19DfqKY", "_blank");
 
   return (
     <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-      <div className="absolute top-0 inset-x-0 h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-100/50 via-background to-background -z-10" />
-      <div className="absolute top-1/4 -right-64 w-96 h-96 bg-primary/20 rounded-full blur-3xl opacity-50 -z-10" />
-      <div className="absolute bottom-1/4 -left-64 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-50 -z-10" />
+      <div className="absolute top-0 inset-x-0 h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-50/80 via-background to-background -z-10" />
+      <div className="absolute top-1/4 -right-64 w-96 h-96 bg-primary/15 rounded-full blur-3xl opacity-60 -z-10" />
+      <div className="absolute bottom-1/4 -left-64 w-96 h-96 bg-orange-200/20 rounded-full blur-3xl opacity-50 -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
@@ -26,7 +21,7 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="max-w-2xl"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-primary font-medium text-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 border border-orange-100 text-primary font-medium text-sm mb-6">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
@@ -36,7 +31,7 @@ export default function Hero() {
             
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-[1.1] tracking-tight mb-6">
               Vận hành trung tâm bằng{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">
                 Dữ liệu thực
               </span>
               , không bằng cảm giác
@@ -54,7 +49,7 @@ export default function Hero() {
                 "Báo cáo doanh thu và vận hành real-time",
               ].map((item, i) => (
                 <li key={i} className="flex items-center gap-2 text-base text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
                   {item}
                 </li>
               ))}
@@ -64,7 +59,7 @@ export default function Hero() {
               <Button 
                 onClick={handlePrimaryCTA}
                 size="lg" 
-                className="h-14 px-8 text-base bg-accent hover:bg-accent/90 text-white rounded-full shadow-[0_0_20px_0_rgba(249,115,22,0.3)] hover:shadow-[0_0_30px_0_rgba(249,115,22,0.5)] hover:-translate-y-1 transition-all duration-300"
+                className="h-14 px-8 text-base bg-primary hover:bg-primary/90 text-white rounded-full shadow-[0_0_20px_0_rgba(249,115,22,0.35)] hover:shadow-[0_0_30px_0_rgba(249,115,22,0.55)] hover:-translate-y-1 transition-all duration-300"
               >
                 Dùng thử MIỄN PHÍ 30 ngày
                 <ArrowRight className="w-5 h-5 ml-2" />
@@ -73,7 +68,7 @@ export default function Hero() {
                 onClick={handleSecondaryCTA}
                 size="lg" 
                 variant="outline" 
-                className="h-14 px-8 text-base rounded-full border-2 hover:bg-muted transition-all duration-300"
+                className="h-14 px-8 text-base rounded-full border-2 border-primary/30 hover:border-primary hover:bg-orange-50 text-foreground transition-all duration-300"
               >
                 <PlayCircle className="w-5 h-5 mr-2 text-primary" />
                 Xem giới thiệu TopID
@@ -81,18 +76,12 @@ export default function Hero() {
             </div>
             
             <div className="flex flex-wrap items-center gap-y-3 gap-x-6 text-sm text-muted-foreground font-medium">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-500" />
-                <span>Không cần thẻ tín dụng</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-500" />
-                <span>Dùng thử 30 ngày miễn phí</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-500" />
-                <span>Hỗ trợ tư vấn 1-1</span>
-              </div>
+              {["Không cần thẻ tín dụng", "Dùng thử 30 ngày miễn phí", "Hỗ trợ tư vấn 1-1"].map((text, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-green-500" />
+                  <span>{text}</span>
+                </div>
+              ))}
             </div>
           </motion.div>
 
@@ -102,7 +91,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="relative lg:ml-10"
           >
-            <div className="relative rounded-2xl bg-white shadow-2xl shadow-blue-900/10 border border-border/50 overflow-hidden group">
+            <div className="relative rounded-2xl bg-white shadow-2xl shadow-orange-900/10 border border-orange-100/50 overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-white/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <img 
                 src={`${import.meta.env.BASE_URL}images/dashboard-mockup.png`} 
@@ -115,9 +104,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1, duration: 0.5 }}
-              className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-border flex items-center gap-4"
+              className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-orange-100 flex items-center gap-4"
             >
-              <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-accent font-bold text-xl">
+              <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-primary font-bold text-xl">
                 +25%
               </div>
               <div>
@@ -130,7 +119,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2, duration: 0.5 }}
-              className="absolute -top-4 -right-4 bg-white p-3 rounded-xl shadow-lg border border-border flex items-center gap-3"
+              className="absolute -top-4 -right-4 bg-white p-3 rounded-xl shadow-lg border border-orange-100 flex items-center gap-3"
             >
               <div className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center">
                 <CheckCircle2 className="w-5 h-5 text-green-500" />
