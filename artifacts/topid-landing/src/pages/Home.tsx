@@ -4,6 +4,7 @@ import Hero from "@/components/landing/Hero";
 import SocialProof from "@/components/landing/SocialProof";
 import PainPoints from "@/components/landing/PainPoints";
 import Features from "@/components/landing/Features";
+import FeatureHighlights from "@/components/landing/FeatureHighlights";
 import HowItWorks from "@/components/landing/HowItWorks";
 import Stats from "@/components/landing/Stats";
 import Testimonials from "@/components/landing/Testimonials";
@@ -19,6 +20,7 @@ export default function Home() {
         <SocialProof />
         <PainPoints />
         <Features />
+        <FeatureHighlights />
         <HowItWorks />
         <Stats />
         <Testimonials />

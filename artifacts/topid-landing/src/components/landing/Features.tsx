@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { BarChart3, Users, Calendar, Wallet, MessageCircle, Smartphone, Brain, Phone } from "lucide-react";
+import { BarChart3, Users, Calendar, Wallet, MessageCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 export default function Features() {
@@ -72,27 +72,6 @@ export default function Features() {
     },
   ];
 
-  const highlights = [
-    {
-      icon: Brain,
-      title: "AI Chatbot 24/7",
-      description: "Trợ lý tư vấn tự động qua Zalo & Website. Trả lời phụ huynh lúc nửa đêm, không bỏ lỡ cơ hội tuyển sinh. Giảm 80% khối lượng CSKH lặp lại.",
-      badge: "AI-Powered"
-    },
-    {
-      icon: Phone,
-      title: "Tổng đài CRM chuyên nghiệp",
-      description: "Đấu nối nhiều số (di động, máy bàn, 1900, 1800) về 1 tổng đài. Ghi âm tự động 100%, brandname trung tâm hiển thị khi gọi đến phụ huynh.",
-      badge: "Tính năng mới"
-    },
-    {
-      icon: Smartphone,
-      title: "App TopID Android & iOS",
-      description: "Chat Zalo với phụ huynh, điểm danh 1 chạm, thu tiền tại lớp, nhận thông báo realtime mọi lúc mọi nơi.",
-      badge: "Mobile App"
-    }
-  ];
-
   return (
     <section id="features" className="py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -135,33 +114,6 @@ export default function Features() {
           ))}
         </div>
 
-        {/* Highlight features */}
-        <div className="border-t border-border/50 pt-16">
-          <div className="text-center mb-12">
-            <h3 className="text-2xl md:text-3xl font-bold text-foreground">Tính năng nổi bật độc quyền</h3>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {highlights.map((h, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.15, duration: 0.5 }}
-                className="relative bg-gradient-to-br from-primary/5 to-blue-50 rounded-2xl p-6 border border-primary/10"
-              >
-                <span className="absolute top-4 right-4 text-xs font-bold bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-                  {h.badge}
-                </span>
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
-                  <h.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h4 className="text-lg font-bold text-foreground mb-2">{h.title}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">{h.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
