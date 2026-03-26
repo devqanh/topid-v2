@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, PlayCircle, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, PlayCircle, X, TrendingUp, Users, FileText, Zap } from "lucide-react";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 
 function VideoModal({ onClose }: { onClose: () => void }) {
@@ -41,6 +41,19 @@ function VideoModal({ onClose }: { onClose: () => void }) {
   );
 }
 
+const bullets = [
+  { icon: Users, text: "Quản lý học viên – lớp học – giáo viên" },
+  { icon: FileText, text: "Tự động tính học phí – xuất hóa đơn điện tử" },
+  { icon: Zap, text: "Nhắn tin Zalo hàng loạt cho phụ huynh" },
+  { icon: TrendingUp, text: "Báo cáo doanh thu & vận hành real-time" },
+];
+
+const socialProof = [
+  { value: "300+", label: "Trung tâm" },
+  { value: "7.680+", label: "Học viên" },
+  { value: "+25%", label: "Doanh thu" },
+];
+
 export default function Hero() {
   const [showVideo, setShowVideo] = useState(false);
   const isDesktop = useIsDesktop();
@@ -51,59 +64,113 @@ export default function Hero() {
     <>
       {showVideo && <VideoModal onClose={() => setShowVideo(false)} />}
 
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-        <div className="absolute top-0 inset-x-0 h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-50/80 via-background to-background -z-10" />
-        <div className="absolute top-1/4 -right-64 w-96 h-96 bg-primary/15 rounded-full blur-3xl opacity-60 -z-10" />
-        <div className="absolute bottom-1/4 -left-64 w-96 h-96 bg-orange-200/20 rounded-full blur-3xl opacity-50 -z-10" />
+      <section className="relative pt-28 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        {/* ── Background layers ── */}
+        <div className="absolute inset-0 -z-20 bg-gradient-to-br from-orange-50 via-white to-white" />
+        {/* Mesh dots */}
+        <div
+          className="absolute inset-0 -z-10 opacity-[0.35]"
+          style={{
+            backgroundImage: "radial-gradient(circle, #f9731630 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+          }}
+        />
+        {/* Glow orbs */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] -z-10 translate-x-1/3 -translate-y-1/4" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-orange-200/30 rounded-full blur-[100px] -z-10 -translate-x-1/3 translate-y-1/4" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
 
+            {/* ── Left column ── */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="max-w-2xl"
+              transition={{ duration: 0.65, ease: "easeOut" }}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 border border-orange-100 text-primary font-medium text-sm mb-6">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+              {/* Badge */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.1, duration: 0.45 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-orange-200 shadow-sm text-primary font-semibold text-sm mb-7"
+              >
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-70" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
                 </span>
-                Được tin dùng bởi 300+ trung tâm giáo dục
-              </div>
+                Được tin dùng bởi <strong>300+ trung tâm</strong> giáo dục
+              </motion.div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-[1.1] tracking-tight mb-6">
-                Vận hành trung tâm bằng{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">
-                  Dữ liệu thực
+              {/* Heading */}
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.18, duration: 0.6 }}
+                className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-foreground leading-[1.12] tracking-tight mb-5"
+              >
+                Vận hành trung tâm{" "}
+                <br className="hidden sm:block" />
+                bằng{" "}
+                <span className="relative inline-block">
+                  <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-primary via-orange-500 to-orange-400">
+                    Dữ liệu thực
+                  </span>
+                  {/* Underline accent */}
+                  <motion.span
+                    className="absolute bottom-0 left-0 h-[3px] w-full bg-gradient-to-r from-primary to-orange-400 rounded-full"
+                    initial={{ scaleX: 0, originX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ delay: 0.7, duration: 0.6, ease: "easeOut" }}
+                  />
                 </span>
-                , không bằng cảm giác
-              </h1>
+                ,{" "}
+                <br className="hidden lg:block" />
+                không bằng cảm giác
+              </motion.h1>
 
-              <p className="text-lg sm:text-xl text-muted-foreground mb-6 leading-relaxed">
-                TopID giúp bạn <strong>tự động hóa 80% quy trình</strong> quản lý học viên, học phí và lịch trình. Dành riêng cho các trung tâm đào tạo thế hệ mới.
-              </p>
+              {/* Sub */}
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.28, duration: 0.55 }}
+                className="text-lg text-muted-foreground mb-7 leading-relaxed max-w-xl"
+              >
+                TopID giúp bạn <strong className="text-foreground">tự động hóa 80% quy trình</strong> quản lý học viên, học phí và lịch trình.
+                Dành riêng cho các trung tâm đào tạo thế hệ mới.
+              </motion.p>
 
-              <ul className="space-y-2 mb-8">
-                {[
-                  "Quản lý học viên – lớp học – giáo viên",
-                  "Tự động tính học phí – xuất hóa đơn điện tử",
-                  "Nhắn tin Zalo hàng loạt cho phụ huynh",
-                  "Báo cáo doanh thu và vận hành real-time",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-2 text-base text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                    {item}
-                  </li>
+              {/* Feature bullets — 2×2 grid */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.38, duration: 0.55 }}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8"
+              >
+                {bullets.map(({ icon: Icon, text }, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-3 bg-white/80 border border-orange-100 rounded-xl px-4 py-3 shadow-sm"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-primary" />
+                    </div>
+                    <span className="text-sm text-slate-700 font-medium leading-tight">{text}</span>
+                  </div>
                 ))}
-              </ul>
+              </motion.div>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-10">
+              {/* CTA buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.48, duration: 0.5 }}
+                className="flex flex-col sm:flex-row gap-3 mb-8"
+              >
                 <Button
                   onClick={handlePrimaryCTA}
                   size="lg"
-                  className="h-14 px-8 text-base bg-primary hover:bg-primary/90 text-white rounded-full shadow-[0_0_20px_0_rgba(249,115,22,0.35)] hover:shadow-[0_0_30px_0_rgba(249,115,22,0.55)] hover:-translate-y-1 transition-all duration-300"
+                  className="h-14 px-8 text-base bg-primary hover:bg-primary/90 text-white rounded-full shadow-[0_0_24px_0_rgba(249,115,22,0.4)] hover:shadow-[0_0_36px_0_rgba(249,115,22,0.6)] hover:-translate-y-1 transition-all duration-300 font-bold"
                 >
                   Dùng thử MIỄN PHÍ 30 ngày
                   <ArrowRight className="w-5 h-5 ml-2" />
@@ -112,58 +179,78 @@ export default function Hero() {
                   onClick={() => setShowVideo(true)}
                   size="lg"
                   variant="outline"
-                  className="h-14 px-8 text-base rounded-full border-2 border-primary/30 hover:border-primary hover:bg-orange-50 text-foreground transition-all duration-300"
+                  className="h-14 px-8 text-base rounded-full border-2 border-slate-200 hover:border-primary/50 hover:bg-orange-50 text-foreground transition-all duration-300"
                 >
                   <PlayCircle className="w-5 h-5 mr-2 text-primary" />
-                  Xem giới thiệu TopID
+                  Xem giới thiệu
                 </Button>
-              </div>
+              </motion.div>
 
-              <div className="flex flex-wrap items-center gap-y-3 gap-x-6 text-sm text-muted-foreground font-medium">
-                {["Không cần thẻ tín dụng", "Dùng thử 30 ngày miễn phí", "Hỗ trợ tư vấn 1-1"].map((text, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-500" />
-                    <span>{text}</span>
+              {/* Social proof strip */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.62, duration: 0.5 }}
+                className="flex items-center gap-6 pt-5 border-t border-slate-100"
+              >
+                {socialProof.map(({ value, label }, i) => (
+                  <div key={i} className="text-center">
+                    <div className="text-xl font-extrabold text-primary leading-none">{value}</div>
+                    <div className="text-xs text-muted-foreground mt-0.5">{label}</div>
                   </div>
                 ))}
-              </div>
+                <div className="h-10 w-px bg-slate-100 mx-2 hidden sm:block" />
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                  Không cần thẻ tín dụng
+                </div>
+              </motion.div>
             </motion.div>
 
+            {/* ── Right column — dashboard ── */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, x: 20 }}
+              initial={{ opacity: 0, scale: 0.92, x: 24 }}
               animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="relative lg:ml-10"
+              transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
+              className="relative lg:ml-8"
             >
-              {/* Floating bob — desktop only */}
+              {/* Bob animation — desktop only */}
               <motion.div
                 animate={isDesktop ? { y: [0, -12, 0] } : {}}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               >
-                <div className="relative rounded-2xl bg-white shadow-2xl shadow-orange-900/10 border border-orange-100/50 overflow-hidden group">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-white/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                {/* Decorative frame ring */}
+                <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-primary/20 via-orange-200/20 to-transparent blur-xl -z-10" />
+                <div className="relative rounded-2xl bg-white shadow-2xl shadow-orange-900/15 border border-orange-100/60 overflow-hidden group">
+                  <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
                   <img
                     src={`${import.meta.env.BASE_URL}images/dashboard-real.png`}
                     alt="TopID Dashboard thực tế"
                     className="w-full h-auto object-cover object-top transform group-hover:scale-[1.02] transition-transform duration-700"
                   />
+                  {/* Shimmer overlay */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 pointer-events-none"
+                    initial={{ x: "-100%" }}
+                    animate={{ x: "200%" }}
+                    transition={{ delay: 1.2, duration: 1.2, ease: "easeInOut", repeat: Infinity, repeatDelay: 6 }}
+                  />
                 </div>
               </motion.div>
 
-              {/* Floating badges — desktop only */}
+              {/* Floating badge — revenue */}
               {isDesktop && (
                 <>
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1, duration: 0.5 }}
-                    className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-orange-100 flex items-center gap-4"
-                    style={{ y: 0 }}
+                    initial={{ opacity: 0, y: 20, scale: 0.85 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ delay: 1.1, duration: 0.5, type: "spring" }}
+                    className="absolute -bottom-6 -left-6 bg-white px-4 py-3 rounded-2xl shadow-xl border border-orange-100 flex items-center gap-3"
                   >
                     <motion.div
-                      animate={{ scale: [1, 1.08, 1] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                      className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-primary font-bold text-xl"
+                      animate={{ scale: [1, 1.1, 1] }}
+                      transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                      className="w-11 h-11 rounded-full bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center text-primary font-extrabold text-sm shrink-0"
                     >
                       +25%
                     </motion.div>
@@ -173,21 +260,22 @@ export default function Hero() {
                     </div>
                   </motion.div>
 
+                  {/* Floating badge — students */}
                   <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.2, duration: 0.5 }}
-                    className="absolute -top-4 -right-4 bg-white p-3 rounded-xl shadow-lg border border-orange-100 flex items-center gap-3"
+                    initial={{ opacity: 0, y: -20, scale: 0.85 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ delay: 1.3, duration: 0.5, type: "spring" }}
+                    className="absolute -top-5 -right-4 bg-white px-4 py-3 rounded-2xl shadow-xl border border-orange-100 flex items-center gap-3"
                   >
                     <motion.div
                       animate={{ rotate: [0, 360] }}
-                      transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                      className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center"
+                      transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+                      className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center shrink-0"
                     >
                       <CheckCircle2 className="w-5 h-5 text-green-500" />
                     </motion.div>
                     <div>
-                      <p className="text-xs font-bold text-foreground">7,680+</p>
+                      <p className="text-sm font-bold text-foreground">7.680+</p>
                       <p className="text-xs text-muted-foreground">Học viên đang quản lý</p>
                     </div>
                   </motion.div>
