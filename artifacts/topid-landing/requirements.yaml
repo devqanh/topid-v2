@@ -1,0 +1,16 @@
+packages:
+  "framer-motion": "For high-quality scroll animations, page transitions, and micro-interactions"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/topid-landing/public/images/dashboard-mockup.png"
+    description: "A modern, premium SaaS dashboard interface showing charts, graphs, and student management data. Professional blue and white color scheme. 3D isometric view or clean flat UI."
+    aspect_ratio: "16:9"
+  - path: "artifacts/topid-landing/public/images/logo-icon.png"
+    description: "Minimalist modern letter T logo mark in deep blue and vibrant orange, perfect for a tech startup, transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - Pure frontend landing page for ads conversion
+  - Uses Framer Motion for scroll effects to increase premium feel
