@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   Bell, CreditCard,
-  CheckCircle2, Zap, ReceiptText, ShieldCheck, ArrowRight,
+  CheckCircle2, Zap, ReceiptText, ShieldCheck, ArrowRight, ArrowDown,
 } from "lucide-react";
 
 /* ── Zalo preview panel ──────────────────────────────────────────────────── */
@@ -247,10 +247,10 @@ export default function PaymentSection() {
           className="grid lg:grid-cols-5 gap-6 mb-14 items-stretch"
         >
           {/* Left — step list */}
-          <div className="lg:col-span-2 flex flex-col gap-3">
+          <div className="lg:col-span-2 flex flex-col">
             {steps.map((step, i) => (
+              <div key={i} className="flex flex-col">
               <button
-                key={i}
                 onClick={() => setActive(i)}
                 className={`text-left rounded-2xl border-2 px-6 py-5 transition-all duration-300 cursor-pointer group
                   ${active === i
@@ -295,6 +295,22 @@ export default function PaymentSection() {
                   </div>
                 )}
               </button>
+
+              {/* Arrow connector between steps */}
+              {i < steps.length - 1 && (
+                <div className="flex items-center justify-center py-1 gap-2">
+                  <div className="h-px w-12 bg-slate-200" />
+                  <motion.div
+                    animate={{ y: [0, 5, 0] }}
+                    transition={{ repeat: Infinity, duration: 1.2, ease: "easeInOut", delay: i * 0.3 }}
+                    className="flex flex-col items-center gap-0.5"
+                  >
+                    <ArrowDown className="w-5 h-5 text-primary/70" />
+                  </motion.div>
+                  <div className="h-px w-12 bg-slate-200" />
+                </div>
+              )}
+              </div>
             ))}
           </div>
 
