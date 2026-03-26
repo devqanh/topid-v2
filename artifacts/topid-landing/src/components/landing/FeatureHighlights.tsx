@@ -635,9 +635,32 @@ function MobileAppSection() {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="flex justify-center"
           >
-            <div className="flex items-center justify-center">
+            <div className="relative flex items-end justify-center h-[540px]">
+              {/* Back phone — CRM screen in CSS iPhone frame */}
               <motion.div
-                className="w-72"
+                className="absolute left-0 bottom-0 w-52 z-0 -rotate-6"
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.35, duration: 0.6 }}
+              >
+                <motion.div
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+                >
+                  <div className="bg-slate-900 rounded-[2.2rem] p-2.5 shadow-xl shadow-slate-400/20 border-4 border-slate-800">
+                    <img
+                      src={`${import.meta.env.BASE_URL}images/app-screen-crm.png`}
+                      alt="TopID CRM màn hình thực"
+                      className="w-full rounded-[1.8rem] object-cover"
+                    />
+                  </div>
+                </motion.div>
+              </motion.div>
+
+              {/* Front phone — Home screen with built-in iPhone frame */}
+              <motion.div
+                className="relative z-10 w-64"
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
               >
