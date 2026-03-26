@@ -77,12 +77,12 @@ export default function FAQ() {
           className="mt-12 rounded-3xl overflow-hidden bg-gradient-to-r from-[#0068FF] to-[#0090FF] shadow-xl shadow-blue-500/20"
         >
           <div className="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8">
-            {/* Ebook image */}
-            <div className="shrink-0 w-52 md:w-60">
+            {/* Ebook image — crop top black strip, show book covers */}
+            <div className="shrink-0 w-56 md:w-64 rounded-2xl overflow-hidden shadow-xl" style={{ height: "220px" }}>
               <img
                 src={`${import.meta.env.BASE_URL}images/ebook-zalo.png`}
                 alt="Ebook marketing và thuế cho trung tâm"
-                className="w-full rounded-xl drop-shadow-2xl"
+                className="w-full h-full object-cover object-bottom"
               />
             </div>
 
