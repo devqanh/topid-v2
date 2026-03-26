@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
 import {
   Bell, CreditCard,
-  CheckCircle2, Zap, ReceiptText,
+  CheckCircle2, Zap, ReceiptText, ShieldCheck, ArrowRight,
 } from "lucide-react";
 
 /* ── Zalo preview panel ──────────────────────────────────────────────────── */
@@ -185,6 +186,15 @@ const steps = [
   },
 ];
 
+/* ── Perks ───────────────────────────────────────────────────────────────── */
+const perks = [
+  "Nhắc đóng tiền tự động qua Zalo cá nhân — không cần gọi điện từng phụ huynh",
+  "Xác nhận thanh toán realtime, cập nhật vào hệ thống ngay lập tức",
+  "Báo cáo doanh thu chi tiết theo tháng, lớp học, giáo viên",
+  "Xuất hóa đơn VAT điện tử đúng chuẩn Bộ Tài chính",
+  "Tích hợp ví điện tử, chuyển khoản ngân hàng, tiền mặt",
+];
+
 /* ── Main section ────────────────────────────────────────────────────────── */
 export default function PaymentSection() {
   const [active, setActive] = useState(0);
@@ -302,6 +312,44 @@ export default function PaymentSection() {
                 <ActivePanel />
               </motion.div>
             </AnimatePresence>
+          </div>
+        </motion.div>
+
+        {/* Bottom — perks full width */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="mt-10"
+        >
+          <div className="bg-white border border-orange-100 rounded-2xl p-8 shadow-sm">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <p className="font-extrabold text-foreground">Toàn bộ quy trình tự động</p>
+                <p className="text-xs text-muted-foreground">Từ thông báo → thu tiền → xuất hóa đơn</p>
+              </div>
+            </div>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
+              {perks.map((p, i) => (
+                <li key={i} className="flex items-start gap-3 text-sm text-slate-700">
+                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <div className="flex justify-center">
+              <Button
+                onClick={() => { const el = document.getElementById("cta"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
+                className="h-12 px-10 text-base font-bold bg-primary hover:bg-primary/90 text-white rounded-xl shadow-lg shadow-orange-200 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                Dùng thử thu học phí tự động
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
           </div>
         </motion.div>
 
