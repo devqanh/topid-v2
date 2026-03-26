@@ -13,16 +13,25 @@ export default function SocialProof() {
   ];
 
   return (
-    <section className="py-10 bg-white border-y border-border/50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-base font-bold mb-2">
-          <span className="text-primary">TopID</span> — Phần mềm quản lý trung tâm hiện đại · toàn diện
+    <section className="py-10 bg-slate-900 overflow-hidden relative">
+      {/* Subtle glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-32 bg-primary/10 rounded-full blur-3xl" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <p className="text-center text-base font-bold mb-2 text-white">
+          <span className="text-primary">TopID</span>
+          <span className="text-white/80"> — Phần mềm quản lý trung tâm hiện đại · toàn diện</span>
         </p>
-        <p className="text-center text-sm font-semibold text-muted-foreground mb-8 uppercase tracking-wider">
+        <p className="text-center text-sm font-semibold text-slate-400 mb-8 uppercase tracking-wider">
           Được tin dùng bởi 300+ trung tâm giáo dục toàn quốc
         </p>
-        
+
+        {/* Scrolling marquee */}
         <div className="relative overflow-hidden">
+          <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-slate-900 to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-slate-900 to-transparent z-10 pointer-events-none" />
           <motion.div
             animate={{ x: ["0%", "-50%"] }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
@@ -31,24 +40,25 @@ export default function SocialProof() {
             {[...centerTypes, ...centerTypes].map((name, i) => (
               <div
                 key={i}
-                className="flex items-center gap-2 text-base font-bold text-slate-500"
+                className="flex items-center gap-2 text-base font-bold text-slate-300"
               >
-                <span className="w-2 h-2 rounded-full bg-primary/40 inline-block" />
+                <span className="w-2 h-2 rounded-full bg-primary inline-block" />
                 {name}
               </div>
             ))}
           </motion.div>
         </div>
 
+        {/* Stats pills */}
         <div className="mt-8 flex flex-wrap justify-center gap-6 text-center">
           {[
             { value: "300+", label: "Trung tâm tin dùng" },
             { value: "7,680+", label: "Học viên quản lý" },
             { value: "76,800+", label: "Hóa đơn đã xử lý" },
           ].map((stat, i) => (
-            <div key={i} className="flex items-center gap-2 bg-slate-50 rounded-full px-5 py-2 border border-slate-100">
+            <div key={i} className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2">
               <span className="font-extrabold text-primary text-lg">{stat.value}</span>
-              <span className="text-slate-500 text-sm">{stat.label}</span>
+              <span className="text-slate-300 text-sm">{stat.label}</span>
             </div>
           ))}
         </div>
