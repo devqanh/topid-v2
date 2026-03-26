@@ -94,9 +94,9 @@ export default function Hero() {
             <div className="relative rounded-2xl bg-white shadow-2xl shadow-orange-900/10 border border-orange-100/50 overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-white/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <img 
-                src={`${import.meta.env.BASE_URL}images/dashboard-mockup.png`} 
-                alt="TopID Dashboard" 
-                className="w-full h-auto object-cover object-left-top transform group-hover:scale-[1.02] transition-transform duration-700"
+                src={`${import.meta.env.BASE_URL}images/dashboard-real.png`} 
+                alt="TopID Dashboard thực tế" 
+                className="w-full h-auto object-cover object-top transform group-hover:scale-[1.02] transition-transform duration-700"
               />
             </div>
             
