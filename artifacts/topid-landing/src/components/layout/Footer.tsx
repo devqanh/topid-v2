@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="space-y-6">
             <Link href="/" className="flex items-center group">
               <img
-                src="https://topid.vn/assets/logodone-Ct7o_WP3.png"
+                src={`${import.meta.env.BASE_URL}images/logo.png`}
                 alt="TopID Logo"
                 className="h-9 w-auto object-contain brightness-0 invert group-hover:scale-105 transition-transform duration-300"
               />

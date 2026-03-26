@@ -79,9 +79,17 @@ export default function StickyCall() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 300);
+    // Show after scroll > 100px
+    const onScroll = () => {
+      if (window.scrollY > 100) setVisible(true);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    // Fallback: show after 4s regardless of scroll
+    const timer = setTimeout(() => setVisible(true), 4000);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+    };
   }, []);
 
   return (
