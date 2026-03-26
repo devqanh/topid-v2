@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Facebook, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import logoSrc from "@/assets/logo.png";
 
 export default function Footer() {
   return (
@@ -10,7 +11,7 @@ export default function Footer() {
           <div className="space-y-6">
             <Link href="/" className="flex items-center group">
               <img
-                src={`${import.meta.env.BASE_URL}images/logo.png`}
+                src={logoSrc}
                 alt="TopID Logo"
                 className="h-9 w-auto object-contain brightness-0 invert group-hover:scale-105 transition-transform duration-300"
               />

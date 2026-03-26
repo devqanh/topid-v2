@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import logoSrc from "@/assets/logo.png";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,7 +41,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center group">
             <img
-              src={`${import.meta.env.BASE_URL}images/logo.png`}
+              src={logoSrc}
               alt="TopID Logo"
               className="h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
             />
