@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import logoSrc from "@/assets/logo.svg";
+import logoSrc from "@/assets/logo.png";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);

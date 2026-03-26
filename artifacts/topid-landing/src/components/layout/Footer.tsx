@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Facebook, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
-import logoSrc from "@/assets/logo.svg";
+import logoSrc from "@/assets/logo.png";
 
 export default function Footer() {
   return (
