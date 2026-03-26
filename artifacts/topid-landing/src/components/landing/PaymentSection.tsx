@@ -1,11 +1,9 @@
-import { useRef, useState, useEffect } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  Bell, CreditCard, Building2, User, ArrowRight,
-  CheckCircle2, Zap, ShieldCheck, ReceiptText,
+  Bell, CreditCard,
+  CheckCircle2, Zap, ReceiptText,
 } from "lucide-react";
-import { useIsDesktop } from "@/hooks/useIsDesktop";
 
 /* ── Zalo preview panel ──────────────────────────────────────────────────── */
 const zaloMessages = [
@@ -187,25 +185,9 @@ const steps = [
   },
 ];
 
-/* ── Account + perks ─────────────────────────────────────────────────────── */
-const accountTypes = [
-  { icon: User, label: "Tài khoản cá nhân", sub: "Chủ trung tâm cá nhân" },
-  { icon: Building2, label: "Hộ kinh doanh", sub: "Đăng ký hộ kinh doanh" },
-  { icon: Building2, label: "Công ty / DN", sub: "Doanh nghiệp đã thành lập" },
-];
-
-const perks = [
-  "Nhắc đóng tiền tự động qua Zalo cá nhân — không cần gọi điện từng phụ huynh",
-  "Xác nhận thanh toán realtime, cập nhật vào hệ thống ngay lập tức",
-  "Báo cáo doanh thu chi tiết theo tháng, lớp học, giáo viên",
-  "Xuất hóa đơn VAT điện tử đúng chuẩn Bộ Tài chính",
-  "Tích hợp ví điện tử, chuyển khoản ngân hàng, tiền mặt",
-];
-
 /* ── Main section ────────────────────────────────────────────────────────── */
 export default function PaymentSection() {
   const [active, setActive] = useState(0);
-  const isDesktop = useIsDesktop();
 
   // Auto-cycle every 4s
   useEffect(() => {
@@ -323,77 +305,6 @@ export default function PaymentSection() {
           </div>
         </motion.div>
 
-        {/* Bottom — account types + perks */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-          >
-            <h3 className="text-xl font-extrabold text-foreground mb-2">
-              Nhận tiền qua <span className="text-primary">mọi loại tài khoản</span>
-            </h3>
-            <p className="text-muted-foreground text-sm mb-6">
-              Dù trung tâm bạn hoạt động dưới hình thức nào — TopID đều hỗ trợ.
-            </p>
-            <div className="space-y-3">
-              {accountTypes.map((acc, i) => (
-                <motion.div
-                  key={i}
-                  initial={isDesktop ? { opacity: 0, x: -16 } : {}}
-                  whileInView={isDesktop ? { opacity: 1, x: 0 } : {}}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.12, duration: 0.4 }}
-                  className="flex items-center gap-4 bg-white border border-slate-100 rounded-xl px-5 py-4 shadow-sm"
-                >
-                  <div className="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center shrink-0">
-                    <acc.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-foreground text-sm">{acc.label}</p>
-                    <p className="text-xs text-muted-foreground">{acc.sub}</p>
-                  </div>
-                  <CheckCircle2 className="w-5 h-5 text-green-500 ml-auto shrink-0" />
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-          >
-            <div className="bg-white border border-orange-100 rounded-2xl p-8 shadow-sm">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="font-extrabold text-foreground">Toàn bộ quy trình tự động</p>
-                  <p className="text-xs text-muted-foreground">Từ thông báo → thu tiền → xuất hóa đơn</p>
-                </div>
-              </div>
-              <ul className="space-y-3 mb-8">
-                {perks.map((p, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                onClick={() => { const el = document.getElementById("cta"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
-                className="w-full h-12 text-base font-bold bg-primary hover:bg-primary/90 text-white rounded-xl shadow-lg shadow-orange-200 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                Dùng thử thu học phí tự động
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </div>
-          </motion.div>
-        </div>
       </div>
     </section>
   );
