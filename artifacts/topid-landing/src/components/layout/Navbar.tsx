@@ -7,11 +7,16 @@ import logoSrc from "@/assets/logo.png";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [topBarHidden, setTopBarHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 20);
+      setTopBarHidden(y > 40);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -31,7 +36,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-10 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed left-0 right-0 z-50 transition-all duration-300 ${topBarHidden ? "top-0" : "top-10"} ${
         isScrolled
           ? "bg-white/90 backdrop-blur-lg shadow-[0_4px_20px_-2px_rgba(0,0,0,0.08)] border-b border-border/50 py-3"
           : "bg-transparent py-5"
