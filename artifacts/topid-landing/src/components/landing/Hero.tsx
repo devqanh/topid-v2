@@ -202,11 +202,6 @@ export default function Hero() {
                     <div className="text-xs text-muted-foreground mt-0.5">{label}</div>
                   </div>
                 ))}
-                <div className="h-10 w-px bg-slate-100 mx-2 hidden sm:block" />
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
-                  Không cần thẻ tín dụng
-                </div>
               </motion.div>
             </motion.div>
 
