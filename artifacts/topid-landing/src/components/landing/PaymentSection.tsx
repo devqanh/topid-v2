@@ -1,33 +1,117 @@
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useEffect, useState } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
-  Bell, CreditCard, Building2, User, FileText, ArrowRight,
+  Bell, CreditCard, Building2, User, ArrowRight,
   CheckCircle2, Zap, ShieldCheck, ReceiptText,
 } from "lucide-react";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 
+/* ── Zalo notification mini-replay ──────────────────────────────────────── */
+const zaloMessages = [
+  { text: "📚 Học phí tháng 4 của bé Minh Anh: 2.400.000₫", delay: 0 },
+  { text: "⏰ Hạn thanh toán: 05/04/2025", delay: 0.5 },
+  { text: "💳 Chuyển khoản: MB Bank 1234 5678", delay: 1 },
+];
+
+function ZaloReplay({ active }: { active: boolean }) {
+  return (
+    <div className="mt-5 bg-[#f0f2f5] rounded-xl p-3 space-y-2 text-xs">
+      <div className="flex items-center gap-1.5 mb-3">
+        <div className="w-6 h-6 rounded-full bg-[#0068FF] flex items-center justify-center shrink-0">
+          <span className="text-white text-[8px] font-bold">Z</span>
+        </div>
+        <span className="font-bold text-slate-600 text-[11px]">TopID · Zalo cá nhân</span>
+        <span className="ml-auto text-slate-400 text-[10px]">Vừa xong</span>
+      </div>
+      {zaloMessages.map((msg, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, x: -10, scale: 0.95 }}
+          animate={active ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -10, scale: 0.95 }}
+          transition={{ delay: msg.delay + 0.3, duration: 0.4, ease: "easeOut" }}
+          className="bg-white rounded-xl rounded-tl-sm px-3 py-2 text-slate-700 shadow-sm max-w-[90%] leading-snug"
+        >
+          {msg.text}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/* ── Invoice spark ───────────────────────────────────────────────────────── */
+function InvoiceSpark({ active }: { active: boolean }) {
+  const lines = ["Hóa đơn điện tử #INV-00842", "VAT: 8%  —  Mã CQT: ✓", "Trạng thái: Đã phát hành"];
+  return (
+    <div className="mt-5 bg-green-50 border border-green-100 rounded-xl p-3 space-y-2 text-xs">
+      {lines.map((l, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, y: 6 }}
+          animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+          transition={{ delay: i * 0.25 + 0.4, duration: 0.35 }}
+          className="flex items-center gap-2 text-green-700 font-medium"
+        >
+          <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" />
+          {l}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/* ── Payment spark ───────────────────────────────────────────────────────── */
+function PaymentSpark({ active }: { active: boolean }) {
+  const methods = [
+    { label: "MB Bank cá nhân", color: "bg-blue-100 text-blue-700" },
+    { label: "Hộ kinh doanh", color: "bg-purple-100 text-purple-700" },
+    { label: "Tài khoản công ty", color: "bg-orange-100 text-primary" },
+  ];
+  return (
+    <div className="mt-5 flex flex-wrap gap-2">
+      {methods.map((m, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+          transition={{ delay: i * 0.18 + 0.35, duration: 0.35, type: "spring", stiffness: 200 }}
+          className={`text-xs font-bold px-3 py-1.5 rounded-full ${m.color}`}
+        >
+          {m.label}
+        </motion.span>
+      ))}
+    </div>
+  );
+}
+
+/* ── Main flow steps ─────────────────────────────────────────────────────── */
 const flow = [
   {
     icon: Bell,
-    color: "bg-orange-100 text-primary",
-    borderColor: "border-orange-200",
+    iconBg: "bg-orange-100 text-primary",
+    border: "border-orange-200",
+    ring: "group-hover:ring-orange-200",
     title: "Tự động báo tiền",
-    desc: "Hệ thống tính học phí & gửi thông báo đến phụ huynh qua Zalo / SMS đúng ngày",
+    desc: "Hệ thống tính học phí & gửi thông báo đến phụ huynh qua Zalo cá nhân đúng ngày",
+    extra: (active: boolean) => <ZaloReplay active={active} />,
   },
   {
     icon: CreditCard,
-    color: "bg-blue-100 text-blue-600",
-    borderColor: "border-blue-200",
+    iconBg: "bg-blue-100 text-blue-600",
+    border: "border-blue-200",
+    ring: "group-hover:ring-blue-200",
     title: "Thanh toán linh hoạt",
     desc: "Nhận tiền qua tài khoản cá nhân, hộ kinh doanh hoặc tài khoản công ty",
+    extra: (active: boolean) => <PaymentSpark active={active} />,
   },
   {
     icon: ReceiptText,
-    color: "bg-green-100 text-green-600",
-    borderColor: "border-green-200",
+    iconBg: "bg-green-100 text-green-600",
+    border: "border-green-200",
+    ring: "group-hover:ring-green-200",
     title: "Xuất hóa đơn thuế",
     desc: "Hóa đơn điện tử lên thuế tự động — đúng quy định, không cần kế toán",
+    extra: (active: boolean) => <InvoiceSpark active={active} />,
   },
 ];
 
@@ -38,13 +122,65 @@ const accountTypes = [
 ];
 
 const perks = [
-  "Nhắc đóng tiền tự động — không cần gọi điện từng phụ huynh",
+  "Nhắc đóng tiền tự động qua Zalo cá nhân — không cần gọi điện từng phụ huynh",
   "Xác nhận thanh toán realtime, cập nhật vào hệ thống ngay lập tức",
   "Báo cáo doanh thu chi tiết theo tháng, lớp học, giáo viên",
   "Xuất hóa đơn VAT điện tử đúng chuẩn Bộ Tài chính",
   "Tích hợp ví điện tử, chuyển khoản ngân hàng, tiền mặt",
 ];
 
+/* ── FlowCard ────────────────────────────────────────────────────────────── */
+function FlowCard({ step, index, sectionInView }: {
+  step: typeof flow[0]; index: number; sectionInView: boolean;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const cardInView = useInView(cardRef, { once: true, margin: "-60px" });
+  const active = cardInView && (hovered || sectionInView);
+
+  return (
+    <motion.div
+      ref={cardRef}
+      initial={{ opacity: 0, y: 28 }}
+      animate={cardInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: index * 0.18 + 0.15, duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className={`group relative z-10 bg-white rounded-2xl border ${step.border} p-7 shadow-sm
+        hover:shadow-xl transition-all duration-300 cursor-default
+        ring-2 ring-transparent ${step.ring} hover:ring-offset-0`}
+    >
+      {/* Step number pill */}
+      <div className="flex items-center justify-between mb-5">
+        <motion.div
+          className={`w-12 h-12 rounded-xl ${step.iconBg} flex items-center justify-center`}
+          animate={hovered ? { scale: [1, 1.15, 1] } : { scale: 1 }}
+          transition={{ duration: 0.45 }}
+        >
+          <step.icon className="w-6 h-6" />
+        </motion.div>
+        <span className="text-[11px] font-extrabold text-slate-300 uppercase tracking-widest">
+          Bước {index + 1}
+        </span>
+      </div>
+
+      <h3 className="text-lg font-extrabold text-foreground mb-2">{step.title}</h3>
+      <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+
+      {/* Animated preview inside card */}
+      {step.extra(active)}
+
+      {/* Mobile connector */}
+      {index < flow.length - 1 && (
+        <div className="md:hidden flex justify-center mt-6">
+          <ArrowRight className="w-5 h-5 text-slate-300 rotate-90" />
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
+/* ── Section ─────────────────────────────────────────────────────────────── */
 export default function PaymentSection() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -52,7 +188,6 @@ export default function PaymentSection() {
 
   return (
     <section className="py-20 bg-gradient-to-br from-slate-50 to-orange-50/40 relative overflow-hidden">
-      {/* Decorative blobs */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-orange-100/40 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
 
@@ -84,49 +219,25 @@ export default function PaymentSection() {
 
         {/* Flow steps */}
         <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14 relative">
-          {/* Connector line — desktop */}
+          {/* Connector line desktop */}
           {isDesktop && (
             <div className="hidden md:block absolute top-10 left-[20%] right-[20%] h-0.5 bg-slate-200 z-0 overflow-hidden">
               <motion.div
                 className="absolute inset-0 bg-gradient-to-r from-primary via-orange-400 to-green-400 origin-left"
                 initial={{ scaleX: 0 }}
                 animate={inView ? { scaleX: 1 } : {}}
-                transition={{ duration: 1.1, delay: 0.3, ease: "easeInOut" }}
+                transition={{ duration: 1.2, delay: 0.2, ease: "easeInOut" }}
               />
             </div>
           )}
 
           {flow.map((step, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 24 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.2 + 0.2, duration: 0.5 }}
-              className={`relative z-10 bg-white rounded-2xl border ${step.borderColor} p-7 shadow-sm hover:shadow-md transition-shadow`}
-            >
-              <div className={`w-12 h-12 rounded-xl ${step.color} flex items-center justify-center mb-5`}>
-                <step.icon className="w-6 h-6" />
-              </div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Bước {i + 1}</span>
-              </div>
-              <h3 className="text-lg font-extrabold text-foreground mb-2">{step.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
-
-              {/* Connector arrow — mobile only */}
-              {i < flow.length - 1 && (
-                <div className="md:hidden flex justify-center mt-6">
-                  <ArrowRight className="w-5 h-5 text-slate-300 rotate-90" />
-                </div>
-              )}
-            </motion.div>
+            <FlowCard key={i} step={step} index={i} sectionInView={inView} />
           ))}
         </div>
 
         {/* Bottom — account types + perks */}
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-
-          {/* Account types */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -162,7 +273,6 @@ export default function PaymentSection() {
             </div>
           </motion.div>
 
-          {/* Perks list + CTA */}
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
