@@ -11,6 +11,7 @@ import Stats from "@/components/landing/Stats";
 import Testimonials from "@/components/landing/Testimonials";
 import FAQ from "@/components/landing/FAQ";
 import FinalCTA from "@/components/landing/FinalCTA";
+import PaymentSection from "@/components/landing/PaymentSection";
 import StickyCall from "@/components/landing/StickyCall";
 
 export default function Home() {
@@ -20,6 +21,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-grow">
         <Hero />
+        <PaymentSection />
         <SocialProof />
         <PainPoints />
         <Features />

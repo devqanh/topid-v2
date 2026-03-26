@@ -28,6 +28,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Tính năng", href: "#features" },
+    { name: "Thanh toán", href: "#payment" },
     { name: "Khách hàng", href: "#testimonials" },
     { name: "FAQ", href: "#faq" },
     { name: "Liên hệ", href: "#cta" },
