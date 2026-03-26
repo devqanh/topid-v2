@@ -1,26 +1,32 @@
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { Star, Quote } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 export default function Testimonials() {
   const reviews = [
     {
-      name: "Nguyễn Lê Hoàng",
-      role: "CEO IELTS Mentor",
-      content: "Từ khi dùng TopID, bộ phận kế toán của tôi nhàn hẳn. Không còn tình trạng sai sót học phí, phụ huynh cũng rất thích app vì có thể theo dõi tình hình học tập của con dễ dàng.",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop"
-    },
-    {
-      name: "Trần Thị Minh Tâm",
-      role: "Founder Yoga Spring",
-      content: "Giao diện rất dễ dùng, nhân viên của tôi chỉ mất 1 buổi để làm quen. Hệ thống xếp lịch học tự động thực sự là cứu cánh, giúp tránh trùng phòng hoàn toàn.",
+      name: "Chị Lan",
+      role: "Chủ trung tâm tiếng Anh – Hà Nội",
+      meta: "150 học viên",
+      content: "Sau 3 tháng dùng TopID, tự động tính phí + gửi hóa đơn Zalo, công nợ giảm từ 15% xuống còn dưới 2%. Tiết kiệm thời gian kinh khủng!",
+      highlight: "-87% công nợ",
       image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop"
     },
     {
-      name: "Lê Văn Đạt",
-      role: "Giám đốc Đào tạo Art Kids",
-      content: "Trước đây tính lương cho 50 giáo viên thỉnh giảng bằng Excel rất mệt. TopID giải quyết bài toán này quá xuất sắc. Báo cáo doanh thu realtime giúp tôi quản lý dòng tiền cực tốt.",
+      name: "Anh Minh Tuấn",
+      role: "Giám đốc Trung tâm Toán tư duy",
+      meta: "3 cơ sở tại TP.HCM",
+      content: "TopID giúp tôi quản lý cả 3 cơ sở chỉ với 1 nền tảng. Trước đây mỗi cơ sở dùng Excel riêng, đối soát cuối tháng mất 2 ngày. Bây giờ báo cáo tổng hợp real-time, ra quyết định ngay lập tức.",
+      highlight: "-2 ngày đối soát/tháng",
       image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop"
+    },
+    {
+      name: "Chị Thu Hà",
+      role: "Founder Học viện Năng khiếu ABC",
+      meta: "Hà Nội • 200+ học viên",
+      content: "AI Chatbot của TopID hoạt động 24/7 thay cho nhân viên CSKH. Phụ huynh nhắn tin lúc 11 giờ đêm vẫn được tư vấn đầy đủ. Tỷ lệ chuyển đổi lead tăng rõ rệt chỉ sau 1 tháng.",
+      highlight: "+35% tỷ lệ chuyển đổi",
+      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop"
     }
   ];
 
@@ -28,11 +34,14 @@ export default function Testimonials() {
     <section id="testimonials" className="py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">
+            Đánh giá thực tế
+          </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Khách hàng nói gì về TopID?
+            Đánh giá từ các trung tâm thực tế
           </h2>
           <p className="text-lg text-muted-foreground">
-            Hơn 10,000 chủ trung tâm đã tin chọn TopID để giải phóng bản thân khỏi việc vận hành thủ công.
+            Hơn 300 chủ trung tâm đã tin chọn TopID và thấy sự khác biệt rõ ràng.
           </p>
         </div>
 
@@ -45,27 +54,36 @@ export default function Testimonials() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <Card className="p-8 h-full bg-white border-none shadow-lg shadow-slate-200/50 flex flex-col justify-between">
+              <Card className="p-8 h-full bg-white border-none shadow-lg shadow-slate-200/50 flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-4 right-4 opacity-10">
+                  <Quote className="w-16 h-16 text-primary" />
+                </div>
+                
                 <div>
-                  <div className="flex gap-1 mb-6 text-yellow-400">
+                  <div className="flex gap-1 mb-4 text-yellow-400">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 fill-current" />
+                      <Star key={i} className="w-4 h-4 fill-current" />
                     ))}
                   </div>
-                  <p className="text-slate-700 italic leading-relaxed mb-8">
+                  
+                  <div className="inline-block bg-green-50 text-green-700 text-xs font-bold px-3 py-1 rounded-full mb-4 border border-green-100">
+                    {review.highlight}
+                  </div>
+                  
+                  <p className="text-slate-700 leading-relaxed mb-6 text-sm">
                     "{review.content}"
                   </p>
                 </div>
-                <div className="flex items-center gap-4">
-                  {/* Testimonial avatar portrait */}
+                <div className="flex items-center gap-4 pt-4 border-t border-slate-100">
                   <img 
                     src={review.image} 
                     alt={review.name} 
-                    className="w-14 h-14 rounded-full object-cover border-2 border-primary/20"
+                    className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
                   />
                   <div>
-                    <h4 className="font-bold text-foreground">{review.name}</h4>
-                    <p className="text-sm text-muted-foreground">{review.role}</p>
+                    <h4 className="font-bold text-foreground text-sm">{review.name}</h4>
+                    <p className="text-xs text-muted-foreground">{review.role}</p>
+                    <p className="text-xs text-primary font-medium">{review.meta}</p>
                   </div>
                 </div>
               </Card>

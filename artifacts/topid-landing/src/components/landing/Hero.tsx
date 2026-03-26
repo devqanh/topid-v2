@@ -1,29 +1,18 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, PlayCircle } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 
 export default function Hero() {
-  const { toast } = useToast();
-
   const handlePrimaryCTA = () => {
-    toast({
-      title: "Đăng ký thành công!",
-      description: "Chuyên viên của chúng tôi sẽ liên hệ bạn trong vòng 5 phút.",
-    });
-    document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
+    window.open("https://topid.vn/#cta", "_blank");
   };
 
   const handleSecondaryCTA = () => {
-    toast({
-      title: "Đang tải video demo...",
-      description: "Vui lòng đợi giây lát.",
-    });
+    window.open("https://www.youtube.com/watch?v=o2zI19DfqKY", "_blank");
   };
 
   return (
     <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-      {/* Background effects */}
       <div className="absolute top-0 inset-x-0 h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-100/50 via-background to-background -z-10" />
       <div className="absolute top-1/4 -right-64 w-96 h-96 bg-primary/20 rounded-full blur-3xl opacity-50 -z-10" />
       <div className="absolute bottom-1/4 -left-64 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-50 -z-10" />
@@ -31,7 +20,6 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           
-          {/* Text Content */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -43,19 +31,34 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              Phần mềm quản lý trung tâm #1 Việt Nam
+              Được tin dùng bởi 300+ trung tâm giáo dục
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-[1.1] tracking-tight mb-6">
-              Vận hành trung tâm <br className="hidden sm:block" />
+              Vận hành trung tâm bằng{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
-                tự động & chuyên nghiệp
+                Dữ liệu thực
               </span>
+              , không bằng cảm giác
             </h1>
             
-            <p className="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed">
-              Quản lý học viên, xếp lịch học, thu chi, nhân sự — tất cả trong một nền tảng. Tiết kiệm 3 giờ/ngày, tăng doanh thu 40%.
+            <p className="text-lg sm:text-xl text-muted-foreground mb-6 leading-relaxed">
+              TopID giúp bạn <strong>tự động hóa 80% quy trình</strong> quản lý học viên, học phí và lịch trình. Dành riêng cho các trung tâm đào tạo thế hệ mới.
             </p>
+
+            <ul className="space-y-2 mb-8">
+              {[
+                "Quản lý học viên – lớp học – giáo viên",
+                "Tự động tính học phí – xuất hóa đơn điện tử",
+                "Nhắn tin Zalo hàng loạt cho phụ huynh",
+                "Báo cáo doanh thu và vận hành real-time",
+              ].map((item, i) => (
+                <li key={i} className="flex items-center gap-2 text-base text-slate-700">
+                  <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <Button 
@@ -63,7 +66,7 @@ export default function Hero() {
                 size="lg" 
                 className="h-14 px-8 text-base bg-accent hover:bg-accent/90 text-white rounded-full shadow-[0_0_20px_0_rgba(249,115,22,0.3)] hover:shadow-[0_0_30px_0_rgba(249,115,22,0.5)] hover:-translate-y-1 transition-all duration-300"
               >
-                Dùng thử MIỄN PHÍ 14 ngày
+                Dùng thử MIỄN PHÍ 30 ngày
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
               <Button 
@@ -73,7 +76,7 @@ export default function Hero() {
                 className="h-14 px-8 text-base rounded-full border-2 hover:bg-muted transition-all duration-300"
               >
                 <PlayCircle className="w-5 h-5 mr-2 text-primary" />
-                Xem demo ngay
+                Xem giới thiệu TopID
               </Button>
             </div>
             
@@ -84,16 +87,15 @@ export default function Hero() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
-                <span>Hỗ trợ 24/7</span>
+                <span>Dùng thử 30 ngày miễn phí</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
-                <span>Cài đặt trong 5 phút</span>
+                <span>Hỗ trợ tư vấn 1-1</span>
               </div>
             </div>
           </motion.div>
 
-          {/* Hero Image / Mockup */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9, x: 20 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -109,7 +111,6 @@ export default function Hero() {
               />
             </div>
             
-            {/* Floating badge */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -117,11 +118,26 @@ export default function Hero() {
               className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-border flex items-center gap-4"
             >
               <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-accent font-bold text-xl">
-                +40%
+                +25%
               </div>
               <div>
-                <p className="text-sm font-bold text-foreground">Tăng trưởng</p>
-                <p className="text-xs text-muted-foreground">Doanh thu tháng này</p>
+                <p className="text-sm font-bold text-foreground">Tăng trưởng doanh thu</p>
+                <p className="text-xs text-muted-foreground">Sau 3 tháng sử dụng</p>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.2, duration: 0.5 }}
+              className="absolute -top-4 -right-4 bg-white p-3 rounded-xl shadow-lg border border-border flex items-center gap-3"
+            >
+              <div className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center">
+                <CheckCircle2 className="w-5 h-5 text-green-500" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-foreground">7,680+</p>
+                <p className="text-xs text-muted-foreground">Học viên đang quản lý</p>
               </div>
             </motion.div>
           </motion.div>

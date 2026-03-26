@@ -2,15 +2,15 @@ import { motion } from "framer-motion";
 
 export default function Stats() {
   const stats = [
-    { value: "10,000+", label: "Trung tâm tin dùng" },
-    { value: "98%", label: "Tỷ lệ hài lòng" },
-    { value: "+40%", label: "Tăng trưởng doanh thu" },
-    { value: "3h", label: "Tiết kiệm mỗi ngày" }
+    { value: "230+", label: "Trung tâm đang sử dụng" },
+    { value: "7,680+", label: "Học viên được quản lý" },
+    { value: "76,800+", label: "Hóa đơn đã xử lý" },
+    { value: "+25%", label: "Tăng trưởng doanh thu TB" }
   ];
 
   return (
     <section className="py-20 bg-primary relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
+      <div className="absolute inset-0 opacity-10" style={{backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "30px 30px"}} />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 divide-x divide-white/20">
