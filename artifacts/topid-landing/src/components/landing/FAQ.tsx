@@ -67,6 +67,51 @@ export default function FAQ() {
             ))}
           </Accordion>
         </motion.div>
+
+        {/* Zalo group + ebook banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-12 rounded-3xl overflow-hidden bg-gradient-to-r from-[#0068FF] to-[#0090FF] shadow-xl shadow-blue-500/20"
+        >
+          <div className="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8">
+            {/* Ebook image */}
+            <div className="shrink-0 w-52 md:w-60">
+              <img
+                src={`${import.meta.env.BASE_URL}images/ebook-zalo.png`}
+                alt="Ebook marketing và thuế cho trung tâm"
+                className="w-full rounded-xl drop-shadow-2xl"
+              />
+            </div>
+
+            {/* Text + CTA */}
+            <div className="flex-1 text-center md:text-left">
+              <span className="inline-block bg-white/20 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+                Tặng miễn phí
+              </span>
+              <h3 className="text-2xl md:text-3xl font-extrabold text-white leading-tight mb-2">
+                Tham gia nhóm Zalo — nhận ngay 2 Ebook
+              </h3>
+              <p className="text-blue-100 text-base mb-6 max-w-lg">
+                <strong className="text-white">Cẩm nang Marketing A-Z</strong> &amp; <strong className="text-white">Thuế &amp; BHXH cho trung tâm</strong> — biên soạn bởi đội ngũ topID.vn, cập nhật 2026.
+              </p>
+              <a
+                href="https://zalo.me/g/djwuulns0aazmnbotp0s"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 bg-white text-[#0068FF] font-bold text-base px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 active:scale-95"
+              >
+                <svg viewBox="0 0 48 48" className="w-5 h-5 shrink-0" fill="none">
+                  <rect width="48" height="48" rx="24" fill="#0068FF"/>
+                  <text x="50%" y="54%" dominantBaseline="middle" textAnchor="middle" fill="white" fontSize="22" fontWeight="bold" fontFamily="Arial">Z</text>
+                </svg>
+                Tham gia nhóm Zalo ngay
+              </a>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
