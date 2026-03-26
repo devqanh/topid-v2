@@ -10,6 +10,7 @@ import Stats from "@/components/landing/Stats";
 import Testimonials from "@/components/landing/Testimonials";
 import FAQ from "@/components/landing/FAQ";
 import FinalCTA from "@/components/landing/FinalCTA";
+import StickyCall from "@/components/landing/StickyCall";
 
 export default function Home() {
   return (
@@ -28,6 +29,7 @@ export default function Home() {
         <FinalCTA />
       </main>
       <Footer />
+      <StickyCall />
     </div>
   );
 }
