@@ -627,7 +627,7 @@ function MobileAppSection() {
             <CTAButton label="Tải app miễn phí" />
           </motion.div>
 
-          {/* Phone mockup */}
+          {/* Phone mockup — real screenshots */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -635,50 +635,41 @@ function MobileAppSection() {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="flex justify-center"
           >
-            <div className="w-72 bg-slate-900 rounded-[2.5rem] p-2.5 shadow-2xl shadow-slate-400/30">
-              <div className="bg-white rounded-[2rem] overflow-hidden">
-                {/* Status bar */}
-                <div className="bg-primary px-5 pt-4 pb-3">
-                  <p className="text-xs text-orange-100">9:41</p>
-                  <div className="flex items-center gap-2 mt-1">
-                    <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-                      <Star className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-sm">TopID</p>
-                      <p className="text-orange-100 text-xs">Trung tâm Anh ngữ ABC</p>
-                    </div>
+            <div className="relative flex items-end justify-center h-[520px]">
+              {/* Back phone — CRM screen, offset left */}
+              <motion.div
+                className="absolute left-0 bottom-0 w-52 z-0 -rotate-6"
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.35, duration: 0.6 }}
+              >
+                <motion.div
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+                >
+                  <div className="bg-slate-900 rounded-[2rem] p-2 shadow-xl shadow-slate-400/20">
+                    <img
+                      src={`${import.meta.env.BASE_URL}images/app-screen-crm.png`}
+                      alt="TopID CRM màn hình thực"
+                      className="w-full rounded-[1.6rem] object-cover"
+                    />
                   </div>
-                </div>
-                {/* Quick actions */}
-                <div className="grid grid-cols-3 gap-px bg-slate-100 border-b border-slate-100">
-                  {[
-                    { icon: MessageCircle, label: "Zalo Chat", color: "bg-green-50 text-green-600" },
-                    { icon: CheckCircle2, label: "Điểm danh", color: "bg-blue-50 text-blue-600" },
-                    { icon: TrendingUp, label: "Thu phí", color: "bg-orange-50 text-orange-600" },
-                  ].map((action, i) => (
-                    <div key={i} className={`flex flex-col items-center justify-center py-4 ${action.color}`}>
-                      <action.icon className="w-5 h-5 mb-1" />
-                      <span className="text-xs font-medium">{action.label}</span>
-                    </div>
-                  ))}
-                </div>
-                {/* Notifications */}
-                <div className="p-3 space-y-2">
-                  <p className="text-xs font-bold text-slate-500 px-1">Thông báo mới</p>
-                  {notifications.map((n, i) => (
-                    <div key={i} className="flex items-start gap-3 bg-slate-50 rounded-xl p-3">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${n.color}`}>
-                        <n.icon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-slate-700 font-medium leading-tight">{n.text}</p>
-                        <p className="text-xs text-slate-400 mt-0.5">{n.time}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
+
+              {/* Front phone — Home screen, already framed */}
+              <motion.div
+                className="relative z-10 w-64"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}images/app-screen-home.png`}
+                  alt="TopID App màn hình thực"
+                  className="w-full drop-shadow-2xl"
+                />
+              </motion.div>
             </div>
           </motion.div>
         </div>
