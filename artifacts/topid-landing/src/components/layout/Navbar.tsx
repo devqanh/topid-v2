@@ -15,7 +15,8 @@ export default function Navbar() {
   }, []);
 
   const handleCTA = () => {
-    window.open("https://topid.vn/#cta", "_blank");
+    const el = document.getElementById("cta");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
     setIsMobileMenuOpen(false);
   };
 
@@ -60,14 +61,6 @@ export default function Navbar() {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <a
-              href="https://topid.vn"
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
-            >
-              Đăng nhập
-            </a>
             <Button
               onClick={handleCTA}
               className="bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_0_rgba(249,115,22,0.30)] hover:shadow-[0_0_28px_0_rgba(249,115,22,0.5)] hover:-translate-y-0.5 transition-all duration-300 rounded-full px-6"
@@ -108,9 +101,6 @@ export default function Navbar() {
                 </a>
               ))}
               <div className="pt-4 border-t border-border flex flex-col gap-3">
-                <Button variant="outline" className="w-full justify-center border-primary text-primary hover:bg-orange-50" onClick={handleCTA}>
-                  Đăng nhập
-                </Button>
                 <Button
                   onClick={handleCTA}
                   className="w-full justify-center bg-primary hover:bg-primary/90 text-white rounded-full"

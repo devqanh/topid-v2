@@ -11,7 +11,39 @@ export default function FinalCTA() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 900));
+
+    const webhookUrl = import.meta.env.VITE_DISCORD_WEBHOOK_URL;
+    if (webhookUrl) {
+      const sizeLabel: Record<string, string> = {
+        "under50": "Dưới 50 học viên",
+        "50-200": "50 – 200 học viên",
+        "200-500": "200 – 500 học viên",
+        "over500": "Trên 500 học viên",
+      };
+      try {
+        await fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            embeds: [{
+              title: "🎯 Lead mới — TopID Landing Page",
+              color: 0xf97316,
+              fields: [
+                { name: "👤 Họ và tên", value: form.name || "—", inline: true },
+                { name: "📞 Số điện thoại", value: form.phone || "—", inline: true },
+                { name: "🏫 Tên trung tâm", value: form.center || "—", inline: true },
+                { name: "📊 Quy mô", value: sizeLabel[form.size] || "—", inline: true },
+              ],
+              timestamp: new Date().toISOString(),
+              footer: { text: "topid.vn — Đăng ký tư vấn miễn phí" },
+            }],
+          }),
+        });
+      } catch (err) {
+        console.error("Discord webhook error:", err);
+      }
+    }
+
     setLoading(false);
     setSubmitted(true);
   };

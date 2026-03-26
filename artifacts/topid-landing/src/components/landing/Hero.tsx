@@ -58,7 +58,10 @@ export default function Hero() {
   const [showVideo, setShowVideo] = useState(false);
   const isDesktop = useIsDesktop();
 
-  const handlePrimaryCTA = () => window.open("https://topid.vn/#cta", "_blank");
+  const handlePrimaryCTA = () => {
+    const el = document.getElementById("cta");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <>
