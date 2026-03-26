@@ -1,5 +1,5 @@
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import React, { useRef, useState, useEffect } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   GraduationCap, Clock, CheckCircle2, ArrowRight,
@@ -7,6 +7,224 @@ import {
   X, Zap, TrendingUp, Star
 } from "lucide-react";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
+
+/* ─── Live Chat replay animation ─────────────────────────────────────────── */
+type ChatMsg = { from: "parent" | "ai"; text: string; time: string };
+
+function LiveChat({ messages }: { messages: ChatMsg[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: false, margin: "-80px" });
+  const [visible, setVisible] = useState(0);
+  const [typing, setTyping] = useState(false);
+
+  useEffect(() => {
+    if (!inView) { setVisible(0); setTyping(false); return; }
+    let cancelled = false;
+    async function play() {
+      setVisible(0);
+      setTyping(false);
+      for (let i = 0; i < messages.length; i++) {
+        if (cancelled) return;
+        if (messages[i].from === "ai") {
+          setTyping(true);
+          await new Promise(r => setTimeout(r, 1100));
+          if (cancelled) return;
+          setTyping(false);
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        if (cancelled) return;
+        setVisible(v => v + 1);
+        await new Promise(r => setTimeout(r, messages[i].from === "ai" ? 1400 : 700));
+      }
+    }
+    play();
+    return () => { cancelled = true; };
+  }, [inView]);
+
+  return (
+    <div ref={ref} className="bg-[#ece5dd] p-4 min-h-[300px] space-y-3 overflow-hidden">
+      <AnimatePresence>
+        {messages.slice(0, visible).map((msg, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 14, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className={`flex ${msg.from === "parent" ? "justify-end" : "justify-start"}`}
+          >
+            <div className={`max-w-[80%] rounded-xl px-4 py-2.5 text-sm shadow-sm whitespace-pre-line ${
+              msg.from === "parent"
+                ? "bg-[#dcf8c6] text-slate-800 rounded-br-sm"
+                : "bg-white text-slate-800 rounded-bl-sm"
+            }`}>
+              {msg.text}
+              <p className="text-[10px] mt-1 text-slate-400 text-right">{msg.time}</p>
+            </div>
+          </motion.div>
+        ))}
+      </AnimatePresence>
+      {/* Typing indicator */}
+      {typing && (
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          className="flex justify-start"
+        >
+          <div className="bg-white rounded-xl px-4 py-3 shadow-sm flex gap-1 items-center">
+            {[0, 1, 2].map(d => (
+              <motion.span
+                key={d}
+                className="w-2 h-2 bg-slate-400 rounded-full inline-block"
+                animate={{ y: [0, -5, 0] }}
+                transition={{ duration: 0.6, repeat: Infinity, delay: d * 0.15 }}
+              />
+            ))}
+          </div>
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
+/* ─── Animated Call Center Mockup ─────────────────────────────────────────── */
+function CallCenterMockup({ sources }: { sources: { label: string; sub: string }[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: false, margin: "-80px" });
+  const [active, setActive] = useState(-1);
+  const [flow, setFlow] = useState(false);
+
+  useEffect(() => {
+    if (!inView) { setActive(-1); setFlow(false); return; }
+    let cancelled = false;
+    async function cycle() {
+      while (!cancelled) {
+        for (let i = 0; i < sources.length; i++) {
+          if (cancelled) return;
+          setActive(i);
+          setFlow(false);
+          await new Promise(r => setTimeout(r, 500));
+          if (cancelled) return;
+          setFlow(true);
+          await new Promise(r => setTimeout(r, 700));
+        }
+        setActive(-1);
+        setFlow(false);
+        await new Promise(r => setTimeout(r, 1000));
+      }
+    }
+    cycle();
+    return () => { cancelled = true; };
+  }, [inView, sources.length]);
+
+  return (
+    <div ref={ref} className="bg-slate-900 rounded-2xl p-8 text-white shadow-2xl shadow-slate-300">
+      <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-6">Đấu nối nhiều số về 1 tổng đài</p>
+      <div className="grid grid-cols-2 gap-3 mb-6">
+        {sources.map((s, i) => (
+          <motion.div
+            key={i}
+            animate={active === i ? {
+              backgroundColor: "rgba(249,115,22,0.15)",
+              borderColor: "rgba(249,115,22,0.6)",
+              scale: 1.03,
+            } : {
+              backgroundColor: "rgb(30,41,59)",
+              borderColor: "rgb(51,65,85)",
+              scale: 1,
+            }}
+            transition={{ duration: 0.3 }}
+            className="rounded-xl p-3 border border-slate-700"
+          >
+            <p className="font-bold text-white text-sm">{s.label}</p>
+            <p className="text-slate-400 text-xs">{s.sub}</p>
+            {active === i && (
+              <motion.div
+                className="mt-1 flex items-center gap-1"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                <span className="w-1.5 h-1.5 bg-primary rounded-full" />
+                <span className="text-[10px] text-primary">Đang kết nối</span>
+              </motion.div>
+            )}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Flow arrow */}
+      <div className="flex items-center gap-3 mb-6 relative h-6">
+        <div className="flex-1 relative h-0.5 bg-slate-700 overflow-hidden rounded-full">
+          <AnimatePresence>
+            {flow && (
+              <motion.div
+                key="flow"
+                className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-primary/0 via-primary to-primary/0"
+                initial={{ x: "-100%" }}
+                animate={{ x: "100%" }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.55, ease: "easeInOut" }}
+              />
+            )}
+          </AnimatePresence>
+        </div>
+        <motion.div
+          animate={flow ? { x: [0, 4, 0], color: "#f97316" } : { color: "#64748b" }}
+          transition={{ duration: 0.4 }}
+        >
+          <ArrowRight className="w-4 h-4" />
+        </motion.div>
+      </div>
+
+      {/* Hotline */}
+      <motion.div
+        animate={flow ? {
+          boxShadow: "0 0 24px rgba(249,115,22,0.5)",
+          scale: 1.02,
+        } : {
+          boxShadow: "0 0 0px rgba(249,115,22,0)",
+          scale: 1,
+        }}
+        transition={{ duration: 0.4 }}
+        className="bg-primary rounded-xl p-4 text-center mb-6"
+      >
+        <p className="font-extrabold text-white">Tổng đài TopID duy nhất</p>
+        <p className="text-orange-100 text-xs mt-1">Hotline chung toàn trung tâm</p>
+      </motion.div>
+
+      {/* Incoming call */}
+      <div className="bg-slate-800 rounded-xl p-4 border border-green-500/30">
+        <div className="flex items-center justify-between mb-2">
+          <div>
+            <p className="text-sm font-bold">PH Nguyễn Văn A • 0912 xxx xxx</p>
+            <p className="text-xs text-red-400 flex items-center gap-1">
+              <motion.span
+                className="w-2 h-2 bg-red-400 rounded-full inline-block"
+                animate={{ scale: [1, 1.6, 1], opacity: [1, 0.4, 1] }}
+                transition={{ duration: 1.2, repeat: Infinity }}
+              />
+              Đang ghi âm
+            </p>
+          </div>
+          <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+            <Phone className="w-5 h-5 text-white" />
+          </div>
+        </div>
+        <p className="text-xs text-slate-400">Hiển thị: <strong className="text-white">Trung tâm Anh ngữ ABC</strong></p>
+      </div>
+
+      <div className="grid grid-cols-3 gap-3 mt-4 text-center">
+        {[["Nhiều số", "Đấu nối"], ["100%", "Ghi âm"], ["24/7", "Lưu trữ"]].map(([v, l], i) => (
+          <div key={i}>
+            <div className="text-lg font-extrabold text-primary">{v}</div>
+            <div className="text-xs text-slate-500">{l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /* ─── Animated step flow ─────────────────────────────────────────────────── */
 function AnimatedSteps({ steps }: { steps: { icon: React.ElementType; label: string; sub: string }[] }) {
@@ -259,7 +477,7 @@ function AIChatbotSection() {
             <CTAButton label="Trải nghiệm AI Chatbot" />
           </motion.div>
 
-          {/* Chat mockup */}
+          {/* Chat mockup — animated */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -273,26 +491,17 @@ function AIChatbotSection() {
               </div>
               <div>
                 <p className="text-white font-bold text-sm">Trợ lý Trung tâm ABC</p>
-                <p className="text-green-100 text-xs">AI đang hoạt động • Trả lời trong 2s</p>
-              </div>
-            </div>
-            <div className="bg-[#ece5dd] p-4 space-y-3 min-h-[280px]">
-              {messages.map((msg, i) => (
-                <div key={i} className={`flex ${msg.from === "parent" ? "justify-end" : "justify-start"}`}>
-                  <div className={`max-w-[80%] rounded-xl px-4 py-2.5 text-sm shadow-sm whitespace-pre-line ${
-                    msg.from === "parent"
-                      ? "bg-[#dcf8c6] text-slate-800 rounded-br-sm"
-                      : "bg-white text-slate-800 rounded-bl-sm"
-                  }`}>
-                    {msg.text}
-                    <p className={`text-[10px] mt-1 ${msg.from === "parent" ? "text-right text-slate-400" : "text-slate-400"}`}>{msg.time}</p>
-                  </div>
+                <div className="flex items-center gap-1.5">
+                  <motion.span
+                    className="w-2 h-2 bg-green-300 rounded-full inline-block"
+                    animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  />
+                  <p className="text-green-100 text-xs">AI đang hoạt động • Trả lời trong 2s</p>
                 </div>
-              ))}
-              <div className="flex justify-start">
-                <div className="bg-white rounded-xl px-4 py-2.5 text-xs text-slate-400 italic">AI đang soạn tin...</div>
               </div>
             </div>
+            <LiveChat messages={messages} />
             <div className="bg-white px-4 py-3 flex items-center gap-3 border-t">
               <div className="flex-1 bg-slate-100 rounded-full px-4 py-2 text-sm text-slate-400">Nhập tin nhắn...</div>
             </div>
@@ -324,57 +533,14 @@ function CallCenterSection() {
     <section className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Mockup */}
+          {/* Mockup — animated */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="relative"
           >
-            <div className="bg-slate-900 rounded-2xl p-8 text-white shadow-2xl shadow-slate-300">
-              <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-6">Đấu nối nhiều số về 1 tổng đài</p>
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                {sources.map((s, i) => (
-                  <div key={i} className="bg-slate-800 rounded-xl p-3 border border-slate-700">
-                    <p className="font-bold text-white text-sm">{s.label}</p>
-                    <p className="text-slate-400 text-xs">{s.sub}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="flex-1 h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0" />
-                <ArrowRight className="w-4 h-4 text-primary" />
-              </div>
-              <div className="bg-primary rounded-xl p-4 text-center mb-6">
-                <p className="font-extrabold text-white">Tổng đài TopID duy nhất</p>
-                <p className="text-orange-100 text-xs mt-1">Hotline chung toàn trung tâm</p>
-              </div>
-              {/* Incoming call */}
-              <div className="bg-slate-800 rounded-xl p-4 border border-green-500/30">
-                <div className="flex items-center justify-between mb-2">
-                  <div>
-                    <p className="text-sm font-bold">PH Nguyễn Văn A • 0912 xxx xxx</p>
-                    <p className="text-xs text-red-400 flex items-center gap-1">
-                      <span className="w-2 h-2 bg-red-400 rounded-full animate-pulse inline-block" />
-                      Đang ghi âm
-                    </p>
-                  </div>
-                  <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-white" />
-                  </div>
-                </div>
-                <p className="text-xs text-slate-400">Hiển thị: <strong className="text-white">Trung tâm Anh ngữ ABC</strong></p>
-              </div>
-              <div className="grid grid-cols-3 gap-3 mt-4 text-center">
-                {[["Nhiều số", "Đấu nối"], ["100%", "Ghi âm"], ["24/7", "Lưu trữ"]].map(([v, l], i) => (
-                  <div key={i}>
-                    <div className="text-lg font-extrabold text-primary">{v}</div>
-                    <div className="text-xs text-slate-500">{l}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <CallCenterMockup sources={sources} />
           </motion.div>
 
           <motion.div
