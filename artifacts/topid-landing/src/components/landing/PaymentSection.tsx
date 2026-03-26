@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   Bell, CreditCard, Building2, User, ArrowRight,
@@ -7,193 +7,187 @@ import {
 } from "lucide-react";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 
-/* ── Zalo notification mini-replay ──────────────────────────────────────── */
+/* ── Zalo preview panel ──────────────────────────────────────────────────── */
 const zaloMessages = [
   { text: "📚 Học phí tháng 4 của bé Minh Anh: 2.400.000₫", delay: 0 },
-  { text: "⏰ Hạn thanh toán: 05/04/2025", delay: 0.5 },
-  { text: "💳 Chuyển khoản: Ngân hàng cá nhân", delay: 1 },
+  { text: "⏰ Hạn thanh toán: 05/04/2025", delay: 0.45 },
+  { text: "💳 Chuyển khoản: Ngân hàng cá nhân", delay: 0.9 },
 ];
 
-function ZaloReplay({ active }: { active: boolean }) {
+function ZaloPanel() {
   return (
-    <div className="mt-4 bg-[#f0f2f5] rounded-xl p-3 space-y-2 text-xs">
-      <div className="flex items-center gap-1.5 mb-3">
-        <div className="w-6 h-6 rounded-full bg-[#0068FF] flex items-center justify-center shrink-0">
-          <span className="text-white text-[8px] font-bold">Z</span>
+    <div className="w-full">
+      <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
+        Tin nhắn Zalo cá nhân gửi đến phụ huynh
+      </p>
+      <div className="bg-[#f0f2f5] rounded-2xl p-4 space-y-2.5">
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-8 h-8 rounded-full bg-[#0068FF] flex items-center justify-center shrink-0">
+            <span className="text-white text-[10px] font-extrabold">Z</span>
+          </div>
+          <div>
+            <p className="text-xs font-extrabold text-slate-700">TopID · Zalo cá nhân</p>
+            <p className="text-[10px] text-slate-400">Vừa xong</p>
+          </div>
         </div>
-        <span className="font-bold text-slate-600 text-[11px]">TopID · Zalo cá nhân</span>
-        <span className="ml-auto text-slate-400 text-[10px]">Vừa xong</span>
+        {zaloMessages.map((msg, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -14, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ delay: msg.delay, duration: 0.4, ease: "easeOut" }}
+            className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-slate-700 shadow-sm max-w-[88%] leading-snug"
+          >
+            {msg.text}
+          </motion.div>
+        ))}
       </div>
-      {zaloMessages.map((msg, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, x: -10, scale: 0.95 }}
-          animate={active ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -10, scale: 0.95 }}
-          transition={{ delay: active ? msg.delay + 0.1 : 0, duration: 0.38, ease: "easeOut" }}
-          className="bg-white rounded-xl rounded-tl-sm px-3 py-2 text-slate-700 shadow-sm max-w-[92%] leading-snug"
-        >
-          {msg.text}
-        </motion.div>
-      ))}
+      <div className="mt-5 grid grid-cols-3 gap-3">
+        {["Đã gửi 24/25", "Đã đọc 20/25", "Đã thanh toán 18"].map((s, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.3 + i * 0.12, duration: 0.35 }}
+            className="bg-orange-50 border border-orange-100 rounded-xl px-3 py-2.5 text-center"
+          >
+            <p className="text-xs font-extrabold text-primary">{s}</p>
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 }
 
-/* ── Invoice spark ───────────────────────────────────────────────────────── */
-function InvoiceSpark({ active }: { active: boolean }) {
-  const lines = ["Hóa đơn điện tử #INV-00842", "VAT: 8%  —  Mã CQT: ✓", "Trạng thái: Đã phát hành"];
+/* ── Payment panel ───────────────────────────────────────────────────────── */
+const payMethods = [
+  { label: "Ngân hàng cá nhân", color: "bg-blue-50 border-blue-200 text-blue-700", icon: "🏦" },
+  { label: "Hộ kinh doanh", color: "bg-purple-50 border-purple-200 text-purple-700", icon: "🏪" },
+  { label: "Tài khoản công ty", color: "bg-orange-50 border-orange-200 text-primary", icon: "🏢" },
+];
+
+function PaymentPanel() {
   return (
-    <div className="mt-4 bg-green-50 border border-green-100 rounded-xl p-3 space-y-2 text-xs">
-      {lines.map((l, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, y: 8 }}
-          animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-          transition={{ delay: active ? i * 0.2 + 0.1 : 0, duration: 0.33 }}
-          className="flex items-center gap-2 text-green-700 font-medium"
-        >
-          <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" />
-          {l}
-        </motion.div>
-      ))}
+    <div className="w-full">
+      <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
+        Nhận tiền qua mọi loại tài khoản
+      </p>
+      <div className="space-y-3">
+        {payMethods.map((m, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: i * 0.18, duration: 0.4, ease: "easeOut" }}
+            className={`flex items-center gap-4 border rounded-xl px-5 py-4 ${m.color}`}
+          >
+            <span className="text-2xl">{m.icon}</span>
+            <span className="font-extrabold text-sm">{m.label}</span>
+            <CheckCircle2 className="w-5 h-5 text-green-500 ml-auto shrink-0" />
+          </motion.div>
+        ))}
+      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.7, duration: 0.4 }}
+        className="mt-5 bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 flex items-center gap-3"
+      >
+        <div className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+          <CheckCircle2 className="w-5 h-5 text-green-500" />
+        </div>
+        <div>
+          <p className="text-sm font-extrabold text-slate-700">Xác nhận thanh toán realtime</p>
+          <p className="text-xs text-muted-foreground">Cập nhật ngay vào hệ thống khi nhận tiền</p>
+        </div>
+      </motion.div>
     </div>
   );
 }
 
-/* ── Payment spark ───────────────────────────────────────────────────────── */
-function PaymentSpark({ active }: { active: boolean }) {
-  const methods = [
-    { label: "Ngân hàng cá nhân", color: "bg-blue-100 text-blue-700" },
-    { label: "Hộ kinh doanh", color: "bg-purple-100 text-purple-700" },
-    { label: "Tài khoản công ty", color: "bg-orange-100 text-primary" },
-  ];
+/* ── Invoice panel ───────────────────────────────────────────────────────── */
+const invoiceLines = [
+  { label: "Số hóa đơn", value: "#INV-00842" },
+  { label: "Đơn vị", value: "Trung tâm Anh ngữ ABC" },
+  { label: "Thuế suất VAT", value: "8%" },
+  { label: "Mã CQT", value: "✓ Đã xác nhận" },
+  { label: "Trạng thái", value: "🟢 Đã phát hành" },
+];
+
+function InvoicePanel() {
   return (
-    <div className="mt-4 flex flex-wrap gap-2">
-      {methods.map((m, i) => (
-        <motion.span
-          key={i}
-          initial={{ opacity: 0, scale: 0.75 }}
-          animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.75 }}
-          transition={{ delay: active ? i * 0.15 + 0.1 : 0, duration: 0.32, type: "spring", stiffness: 220 }}
-          className={`text-xs font-bold px-3 py-1.5 rounded-full ${m.color}`}
-        >
-          {m.label}
-        </motion.span>
-      ))}
+    <div className="w-full">
+      <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
+        Hóa đơn điện tử xuất lên thuế tự động
+      </p>
+      <div className="bg-white border border-green-100 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-green-500 px-5 py-3 flex items-center gap-2">
+          <ReceiptText className="w-4 h-4 text-white" />
+          <span className="text-white text-sm font-extrabold">Hóa đơn điện tử VAT</span>
+        </div>
+        <div className="divide-y divide-slate-100">
+          {invoiceLines.map((line, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.15, duration: 0.35 }}
+              className="flex items-center justify-between px-5 py-3"
+            >
+              <span className="text-xs text-slate-500">{line.label}</span>
+              <span className="text-sm font-extrabold text-slate-700">{line.value}</span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.9, duration: 0.4 }}
+        className="mt-4 flex items-center gap-2 text-xs text-green-600 font-bold bg-green-50 border border-green-100 rounded-xl px-4 py-3"
+      >
+        <CheckCircle2 className="w-4 h-4 shrink-0" />
+        Đúng chuẩn Bộ Tài chính — không cần kế toán
+      </motion.div>
     </div>
   );
 }
 
-/* ── Flow step definitions ───────────────────────────────────────────────── */
-const flow = [
+/* ── Steps config ────────────────────────────────────────────────────────── */
+const steps = [
   {
     icon: Bell,
     iconBg: "bg-orange-100 text-primary",
-    border: "border-orange-200",
-    hoverRing: "hover:ring-orange-200",
+    activeBorder: "border-orange-400",
+    activeBg: "bg-orange-50",
+    dot: "bg-primary",
     title: "Tự động báo tiền",
     desc: "Hệ thống tính học phí & gửi thông báo đến phụ huynh qua Zalo cá nhân đúng ngày",
-    Extra: ZaloReplay,
+    Panel: ZaloPanel,
   },
   {
     icon: CreditCard,
     iconBg: "bg-blue-100 text-blue-600",
-    border: "border-blue-200",
-    hoverRing: "hover:ring-blue-200",
+    activeBorder: "border-blue-400",
+    activeBg: "bg-blue-50",
+    dot: "bg-blue-500",
     title: "Thanh toán linh hoạt",
     desc: "Nhận tiền qua tài khoản cá nhân, hộ kinh doanh hoặc tài khoản công ty",
-    Extra: PaymentSpark,
+    Panel: PaymentPanel,
   },
   {
     icon: ReceiptText,
     iconBg: "bg-green-100 text-green-600",
-    border: "border-green-200",
-    hoverRing: "hover:ring-green-200",
+    activeBorder: "border-green-400",
+    activeBg: "bg-green-50",
+    dot: "bg-green-500",
     title: "Xuất hóa đơn thuế",
     desc: "Hóa đơn điện tử lên thuế tự động — đúng quy định, không cần kế toán",
-    Extra: InvoiceSpark,
+    Panel: InvoicePanel,
   },
 ];
 
-/* ── Animated connector arrow between cards ─────────────────────────────── */
-function Connector({ visible }: { visible: boolean }) {
-  return (
-    <div className="hidden md:flex flex-col items-center justify-start pt-[52px] flex-shrink-0 w-14">
-      <div className="relative w-full flex items-center">
-        {/* Track */}
-        <div className="absolute inset-0 h-0.5 bg-slate-200 top-1/2 -translate-y-1/2" />
-        {/* Animated fill */}
-        <motion.div
-          className="absolute left-0 h-0.5 bg-gradient-to-r from-primary to-orange-400 top-1/2 -translate-y-1/2"
-          initial={{ width: "0%" }}
-          animate={visible ? { width: "100%" } : { width: "0%" }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
-        />
-        {/* Arrow head */}
-        <motion.div
-          className="absolute right-0 -translate-y-1/2 top-1/2"
-          initial={{ opacity: 0, x: -4 }}
-          animate={visible ? { opacity: 1, x: 0 } : { opacity: 0, x: -4 }}
-          transition={{ duration: 0.3, delay: 0.5 }}
-        >
-          <ArrowRight className="w-4 h-4 text-primary" />
-        </motion.div>
-      </div>
-    </div>
-  );
-}
-
-/* ── FlowCard ────────────────────────────────────────────────────────────── */
-function FlowCard({
-  step, index, connectorVisible,
-}: { step: typeof flow[0]; index: number; connectorVisible: boolean }) {
-  const [hovered, setHovered] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const cardInView = useInView(cardRef, { once: true, margin: "-60px" });
-
-  return (
-    <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: 28 }}
-      animate={cardInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.18 + 0.1, duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className={`group relative flex-1 bg-white rounded-2xl border ${step.border} p-7 shadow-sm
-        hover:shadow-xl transition-all duration-300 cursor-default
-        ring-2 ring-transparent ${step.hoverRing} hover:ring-opacity-60`}
-    >
-      {/* Icon + step label */}
-      <div className="flex items-center justify-between mb-5">
-        <motion.div
-          className={`w-12 h-12 rounded-xl ${step.iconBg} flex items-center justify-center`}
-          animate={hovered ? { scale: [1, 1.15, 1] } : { scale: 1 }}
-          transition={{ duration: 0.4 }}
-        >
-          <step.icon className="w-6 h-6" />
-        </motion.div>
-        <span className="text-[11px] font-extrabold text-slate-300 uppercase tracking-widest">
-          Bước {index + 1}
-        </span>
-      </div>
-
-      <h3 className="text-lg font-extrabold text-foreground mb-2">{step.title}</h3>
-      <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
-
-      {/* Preview — only on hover */}
-      <step.Extra active={hovered} />
-
-      {/* Mobile arrow */}
-      {index < flow.length - 1 && (
-        <div className="md:hidden flex justify-center mt-5">
-          <ArrowRight className="w-5 h-5 text-slate-300 rotate-90" />
-        </div>
-      )}
-    </motion.div>
-  );
-}
-
-/* ── Account types + perks data ─────────────────────────────────────────── */
+/* ── Account + perks ─────────────────────────────────────────────────────── */
 const accountTypes = [
   { icon: User, label: "Tài khoản cá nhân", sub: "Chủ trung tâm cá nhân" },
   { icon: Building2, label: "Hộ kinh doanh", sub: "Đăng ký hộ kinh doanh" },
@@ -210,9 +204,16 @@ const perks = [
 
 /* ── Main section ────────────────────────────────────────────────────────── */
 export default function PaymentSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [active, setActive] = useState(0);
   const isDesktop = useIsDesktop();
+
+  // Auto-cycle every 4s
+  useEffect(() => {
+    const id = setInterval(() => setActive(p => (p + 1) % steps.length), 4000);
+    return () => clearInterval(id);
+  }, []);
+
+  const ActivePanel = steps[active].Panel;
 
   return (
     <section className="py-20 bg-gradient-to-br from-slate-50 to-orange-50/40 relative overflow-hidden">
@@ -245,29 +246,85 @@ export default function PaymentSection() {
           </p>
         </motion.div>
 
-        {/* Flow — flex on desktop (cards + connectors), grid on mobile */}
-        <div ref={ref}>
-          {/* Desktop: flex row with explicit connectors */}
-          <div className="hidden md:flex items-start gap-0 mb-14">
-            {flow.map((step, i) => (
-              <div key={i} className="contents">
-                <FlowCard step={step} index={i} connectorVisible={inView} />
-                {i < flow.length - 1 && <Connector visible={inView} />}
-              </div>
+        {/* Tab showcase */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="grid lg:grid-cols-5 gap-6 mb-14 items-stretch"
+        >
+          {/* Left — step list */}
+          <div className="lg:col-span-2 flex flex-col gap-3">
+            {steps.map((step, i) => (
+              <button
+                key={i}
+                onClick={() => setActive(i)}
+                className={`text-left rounded-2xl border-2 px-6 py-5 transition-all duration-300 cursor-pointer group
+                  ${active === i
+                    ? `${step.activeBorder} ${step.activeBg} shadow-md`
+                    : "border-slate-100 bg-white hover:border-slate-200 hover:shadow-sm"
+                  }`}
+              >
+                <div className="flex items-center gap-3 mb-2">
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0
+                    ${active === i ? step.iconBg : "bg-slate-100 text-slate-400"} transition-colors duration-300`}>
+                    <step.icon className="w-5 h-5" />
+                  </div>
+                  <div className="flex items-center gap-2 ml-auto">
+                    <span className="text-[10px] font-extrabold text-slate-300 uppercase tracking-widest">
+                      Bước {i + 1}
+                    </span>
+                    {active === i && (
+                      <motion.span
+                        layoutId="activeDot"
+                        className={`w-2 h-2 rounded-full ${step.dot}`}
+                      />
+                    )}
+                  </div>
+                </div>
+                <p className={`font-extrabold text-sm mb-1 transition-colors duration-300
+                  ${active === i ? "text-foreground" : "text-slate-500"}`}>
+                  {step.title}
+                </p>
+                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+                  {step.desc}
+                </p>
+                {/* Progress bar for active */}
+                {active === i && (
+                  <div className="mt-3 h-0.5 bg-white/60 rounded-full overflow-hidden">
+                    <motion.div
+                      className={`h-full ${step.dot} origin-left`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 4, ease: "linear" }}
+                      key={active}
+                    />
+                  </div>
+                )}
+              </button>
             ))}
           </div>
 
-          {/* Mobile: stacked grid */}
-          <div className="md:hidden grid grid-cols-1 gap-6 mb-14">
-            {flow.map((step, i) => (
-              <FlowCard key={i} step={step} index={i} connectorVisible={inView} />
-            ))}
+          {/* Right — animated preview panel */}
+          <div className="lg:col-span-3 bg-white rounded-2xl border border-slate-100 shadow-sm p-8 flex items-start min-h-[420px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full"
+              >
+                <ActivePanel />
+              </motion.div>
+            </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
 
         {/* Bottom — account types + perks */}
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
