@@ -216,7 +216,7 @@ export default function PaymentSection() {
   const ActivePanel = steps[active].Panel;
 
   return (
-    <section className="py-20 bg-gradient-to-br from-slate-50 to-orange-50/40 relative overflow-hidden">
+    <section id="payment" className="py-20 bg-gradient-to-br from-slate-50 to-orange-50/40 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-orange-100/40 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
 
