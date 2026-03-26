@@ -3,8 +3,6 @@ import { X } from "lucide-react";
 
 const ITEMS = [
   "🎁 Tháng này MIỄN PHÍ tích hợp hóa đơn điện tử — tiết kiệm đến 2 triệu đồng phí setup",
-  "⚡ Chỉ còn 7 suất onboarding 1-1 miễn phí cùng chuyên gia TopID trong tháng 4",
-  "🔥 Miễn phí toàn bộ phí triển khai cho 50 trung tâm đăng ký sớm",
   "📱 Tích hợp Zalo cá nhân tự động — thông báo học phí không cần SMS tốn tiền",
 ];
 
