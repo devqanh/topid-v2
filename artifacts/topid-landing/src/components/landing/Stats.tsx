@@ -21,16 +21,16 @@ function StatItem({ item, index, animate }: { item: typeof statData[0]; index: n
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.12, duration: 0.55, ease: "easeOut" }}
+      transition={{ delay: index * 0.1, duration: 0.45, ease: "easeOut" }}
       className="text-center px-4"
     >
-      <div className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-2 drop-shadow-md tabular-nums">
+      <div className="text-3xl md:text-4xl font-extrabold text-white tabular-nums leading-none mb-1">
         {formatted}
       </div>
-      <div className="text-orange-100 font-medium text-sm md:text-base">{item.label}</div>
+      <div className="text-orange-100 text-xs md:text-sm mt-1">{item.label}</div>
     </motion.div>
   );
 }
@@ -41,7 +41,7 @@ export default function Stats() {
   const isDesktop = useIsDesktop();
 
   return (
-    <section ref={ref} className="py-20 bg-primary relative overflow-hidden">
+    <section ref={ref} className="py-8 bg-primary relative overflow-hidden">
       {/* animated dot grid */}
       <div
         className="absolute inset-0 opacity-10"
