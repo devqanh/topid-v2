@@ -91,6 +91,16 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: "easeOut" }}
             >
+              {/* Tagline */}
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.05, duration: 0.4 }}
+                className="text-sm font-semibold text-muted-foreground tracking-wide mb-3"
+              >
+                <span className="text-primary font-extrabold">TopID</span> — Phần mềm quản lý trung tâm hiện đại · toàn diện
+              </motion.p>
+
               {/* Badge */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.85 }}
