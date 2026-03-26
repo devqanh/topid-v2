@@ -28,9 +28,9 @@ export default function Home() {
         <FeatureHighlights />
         <HowItWorks />
         <Stats />
+        <FinalCTA />
         <Testimonials />
         <FAQ />
-        <FinalCTA />
       </main>
       <Footer />
       <StickyCall />
