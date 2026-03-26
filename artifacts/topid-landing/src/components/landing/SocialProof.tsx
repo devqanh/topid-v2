@@ -15,6 +15,9 @@ export default function SocialProof() {
   return (
     <section className="py-10 bg-white border-y border-border/50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p className="text-center text-base font-bold mb-2">
+          <span className="text-primary">TopID</span> — Phần mềm quản lý trung tâm hiện đại · toàn diện
+        </p>
         <p className="text-center text-sm font-semibold text-muted-foreground mb-8 uppercase tracking-wider">
           Được tin dùng bởi 300+ trung tâm giáo dục toàn quốc
         </p>
