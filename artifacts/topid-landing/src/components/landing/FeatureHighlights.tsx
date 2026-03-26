@@ -289,10 +289,13 @@ function AnimatedSteps({ steps }: { steps: { icon: React.ElementType; label: str
   );
 }
 
+const scrollToCTA = () =>
+  document.getElementById("cta")?.scrollIntoView({ behavior: "smooth" });
+
 const CTAButton = ({ label = "Dùng thử miễn phí" }: { label?: string }) => (
   <Button
     size="lg"
-    onClick={() => window.open("https://topid.vn/#cta", "_blank")}
+    onClick={scrollToCTA}
     className="h-12 px-8 rounded-full bg-accent hover:bg-accent/90 text-white font-bold transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-orange-200"
   >
     {label}
