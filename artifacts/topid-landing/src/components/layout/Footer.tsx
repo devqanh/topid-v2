@@ -48,20 +48,28 @@ export default function Footer() {
 
           <div>
             <h4 className="text-white font-semibold mb-6">Liên hệ</h4>
-            <ul className="space-y-4">
+            <ul className="space-y-4 mb-6">
               <li className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span className="text-sm">Hỗ trợ tư vấn 1-1 miễn phí</span>
+                <Phone className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <a href="tel:0327239691" className="text-sm hover:text-white transition-colors">032.723.9691</a>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <a href="mailto:hotro@topid.vn" className="text-sm hover:text-white transition-colors">hotro@topid.vn</a>
+                <Mail className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <a href="mailto:info@topid.vn" className="text-sm hover:text-white transition-colors">info@topid.vn</a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span className="text-sm">Việt Nam</span>
+                <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span className="text-sm leading-relaxed">349 P. Vũ Tông Phan, Khương Đình, Thanh Xuân, Hà Nội</span>
               </li>
             </ul>
+            {/* Quick call button */}
+            <a
+              href="tel:0327239691"
+              className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white text-sm font-bold px-5 py-2.5 rounded-full transition-all duration-300 shadow-lg shadow-orange-900/30 hover:-translate-y-0.5"
+            >
+              <Phone className="w-4 h-4" />
+              Gọi ngay 032.723.9691
+            </a>
           </div>
 
         </div>
