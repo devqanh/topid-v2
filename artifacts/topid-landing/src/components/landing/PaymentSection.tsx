@@ -209,7 +209,7 @@ export default function PaymentSection() {
 
   // Auto-cycle every 4s
   useEffect(() => {
-    const id = setInterval(() => setActive(p => (p + 1) % steps.length), 4000);
+    const id = setInterval(() => setActive(p => (p + 1) % steps.length), 8000);
     return () => clearInterval(id);
   }, []);
 
@@ -297,7 +297,7 @@ export default function PaymentSection() {
                       className={`h-full ${step.dot} origin-left`}
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
-                      transition={{ duration: 4, ease: "linear" }}
+                      transition={{ duration: 8, ease: "linear" }}
                       key={active}
                     />
                   </div>
