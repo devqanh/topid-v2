@@ -67,7 +67,7 @@ export default function Navbar() {
               onClick={handleCTA}
               className="bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_0_rgba(249,115,22,0.30)] hover:shadow-[0_0_28px_0_rgba(249,115,22,0.5)] hover:-translate-y-0.5 transition-all duration-300 rounded-full px-6"
             >
-              Dùng thử miễn phí
+              Tư vấn miễn phí
               <ChevronRight className="w-4 h-4 ml-1" />
             </Button>
           </div>
@@ -107,7 +107,7 @@ export default function Navbar() {
                   onClick={handleCTA}
                   className="w-full justify-center bg-primary hover:bg-primary/90 text-white rounded-full"
                 >
-                  Dùng thử miễn phí
+                  Tư vấn miễn phí
                 </Button>
               </div>
             </div>
