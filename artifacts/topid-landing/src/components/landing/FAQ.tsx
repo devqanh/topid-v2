@@ -35,7 +35,7 @@ export default function FAQ() {
   ];
 
   return (
-    <section id="faq" className="py-24 bg-slate-50">
+    <section id="faq" className="pt-10 pb-24 bg-slate-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">FAQ</span>
