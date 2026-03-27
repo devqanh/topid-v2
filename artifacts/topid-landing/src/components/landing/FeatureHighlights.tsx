@@ -638,7 +638,7 @@ function MobileAppSection() {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="flex justify-center"
           >
-            <div className="relative flex items-center justify-center py-8">
+            <div className="relative flex items-center justify-center py-4">
               {/* Glow beneath */}
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-44 h-8 bg-primary/20 blur-2xl rounded-full" />
 
@@ -676,10 +676,10 @@ function MobileAppSection() {
                 {/* Screen */}
                 <div className="bg-white rounded-[2.6rem] overflow-hidden">
                   {/* Status bar */}
-                  <div className="bg-slate-950 flex items-center justify-center pt-3 pb-1.5">
-                    <div className="w-20 h-5 bg-slate-950 rounded-full flex items-center justify-center gap-1.5">
-                      <div className="w-1.5 h-1.5 rounded-full bg-slate-700" />
-                      <div className="w-3 h-3 rounded-full bg-slate-700" />
+                  <div className="bg-slate-950 flex items-center justify-center pt-2 pb-1">
+                    <div className="w-16 h-4 bg-slate-950 rounded-full flex items-center justify-center gap-1">
+                      <div className="w-1 h-1 rounded-full bg-slate-700" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
                     </div>
                   </div>
                   {/* App screenshot */}
@@ -689,8 +689,8 @@ function MobileAppSection() {
                     className="w-full object-cover"
                   />
                   {/* Home indicator */}
-                  <div className="bg-white flex justify-center py-2">
-                    <div className="w-20 h-1 bg-slate-300 rounded-full" />
+                  <div className="bg-white flex justify-center py-1.5">
+                    <div className="w-16 h-1 bg-slate-300 rounded-full" />
                   </div>
                 </div>
               </motion.div>
