@@ -12,6 +12,7 @@ import Testimonials from "@/components/landing/Testimonials";
 import FAQ from "@/components/landing/FAQ";
 import FinalCTA from "@/components/landing/FinalCTA";
 import PaymentSection from "@/components/landing/PaymentSection";
+import ComingSoon from "@/components/landing/ComingSoon";
 import StickyCall from "@/components/landing/StickyCall";
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
         <FinalCTA />
         <Testimonials />
         <FAQ />
+        <ComingSoon />
       </main>
       <Footer />
       <StickyCall />
