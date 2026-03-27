@@ -281,19 +281,38 @@ export default function Hero() {
                 ))}
               </motion.div>
 
-              {/* Pricing tag — outside image wrapper, safely below */}
+              {/* Pricing tag — eye-catching deal banner */}
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.5, duration: 0.5 }}
-                className="mt-4 flex justify-center"
+                initial={{ opacity: 0, y: 14, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: 1.5, duration: 0.55, type: "spring", stiffness: 260, damping: 20 }}
+                className="mt-5 flex justify-center"
               >
-                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-full px-5 py-2.5 shadow-sm">
-                  <span className="text-lg">💡</span>
-                  <span className="text-sm text-slate-600">Quản lý trung tâm chỉ từ</span>
-                  <span className="text-base font-extrabold text-primary">2 triệu/năm</span>
-                  <span className="bg-primary text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wide">Tiết kiệm</span>
-                </div>
+                <motion.div
+                  animate={{
+                    boxShadow: [
+                      "0 0 0 0 rgba(249,115,22,0)",
+                      "0 0 20px 6px rgba(249,115,22,0.35)",
+                      "0 0 0 0 rgba(249,115,22,0)",
+                    ],
+                  }}
+                  transition={{ delay: 2.2, duration: 2.2, repeat: Infinity, repeatDelay: 1.8, ease: "easeInOut" }}
+                  className="relative inline-flex items-center gap-2.5 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full px-5 py-3 overflow-hidden cursor-default"
+                >
+                  {/* Shimmer sweep */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12 pointer-events-none"
+                    initial={{ x: "-100%" }}
+                    animate={{ x: "220%" }}
+                    transition={{ delay: 2.4, duration: 1, ease: "easeInOut", repeat: Infinity, repeatDelay: 2.8 }}
+                  />
+                  <span className="text-xl leading-none">🔥</span>
+                  <span className="text-white text-sm font-semibold whitespace-nowrap">Chỉ từ</span>
+                  <span className="text-white text-xl font-extrabold tracking-tight whitespace-nowrap">2 triệu/năm</span>
+                  <span className="bg-white text-primary text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide whitespace-nowrap">
+                    Siêu rẻ
+                  </span>
+                </motion.div>
               </motion.div>
             </motion.div>
 

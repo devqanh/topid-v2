@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="bg-slate-900 pt-20 pb-10 text-slate-300 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12 mb-16">
           
           <div className="space-y-6">
             <Link href="/" className="flex items-center group">
@@ -29,22 +29,25 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
-            <h4 className="text-white font-semibold mb-6">Giải pháp</h4>
-            <ul className="space-y-4">
-              {["Trung tâm Tiếng Anh", "Trung tâm Năng khiếu", "Trung tâm Gia sư", "Trung tâm Yoga & Fitness", "Doanh nghiệp Đào tạo"].map((item) => (
-                <li key={item}><a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors text-sm">{item}</a></li>
-              ))}
-            </ul>
-          </div>
+          {/* Giải pháp + Sản phẩm: side-by-side on mobile, individual cols on desktop */}
+          <div className="grid grid-cols-2 lg:contents gap-8">
+            <div>
+              <h4 className="text-white font-semibold mb-4 lg:mb-6">Giải pháp</h4>
+              <ul className="space-y-3 lg:space-y-4">
+                {["Trung tâm Tiếng Anh", "Trung tâm Năng khiếu", "Trung tâm Gia sư", "Trung tâm Yoga & Fitness", "Doanh nghiệp Đào tạo"].map((item) => (
+                  <li key={item}><a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors text-sm">{item}</a></li>
+                ))}
+              </ul>
+            </div>
 
-          <div>
-            <h4 className="text-white font-semibold mb-6">Sản phẩm</h4>
-            <ul className="space-y-4">
-              {["Tính năng", "AI Chatbot", "Tổng đài CRM", "App Mobile", "Chấm thi tự động"].map((item) => (
-                <li key={item}><a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors text-sm">{item}</a></li>
-              ))}
-            </ul>
+            <div>
+              <h4 className="text-white font-semibold mb-4 lg:mb-6">Sản phẩm</h4>
+              <ul className="space-y-3 lg:space-y-4">
+                {["Tính năng", "AI Chatbot", "Tổng đài CRM", "App Mobile", "Chấm thi tự động"].map((item) => (
+                  <li key={item}><a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors text-sm">{item}</a></li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div>
