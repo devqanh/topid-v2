@@ -11,7 +11,7 @@ const statData = [
 ];
 
 function StatItem({ item, index, animate }: { item: typeof statData[0]; index: number; animate: boolean }) {
-  const count = useCountUp(item.raw, 1800, animate);
+  const count = useCountUp(item.raw, 1800, animate, true);
 
   const formatted = animate
     ? (item.prefix ?? "") +

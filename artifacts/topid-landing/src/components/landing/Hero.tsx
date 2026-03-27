@@ -48,12 +48,6 @@ const bullets = [
   { icon: TrendingUp, text: "Báo cáo doanh thu & vận hành real-time" },
 ];
 
-const socialProof = [
-  { value: "300+", label: "Trung tâm" },
-  { value: "7.680+", label: "Học viên" },
-  { value: "+25%", label: "Doanh thu" },
-];
-
 export default function Hero() {
   const [showVideo, setShowVideo] = useState(false);
   const isDesktop = useIsDesktop();
@@ -185,20 +179,6 @@ export default function Hero() {
                 </Button>
               </motion.div>
 
-              {/* Social proof strip */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.62, duration: 0.5 }}
-                className="flex items-center gap-6 pt-5 border-t border-slate-100"
-              >
-                {socialProof.map(({ value, label }, i) => (
-                  <div key={i} className="text-center">
-                    <div className="text-xl font-extrabold text-primary leading-none">{value}</div>
-                    <div className="text-xs text-muted-foreground mt-0.5">{label}</div>
-                  </div>
-                ))}
-              </motion.div>
             </motion.div>
 
             {/* ── Right column — dashboard ── */}
