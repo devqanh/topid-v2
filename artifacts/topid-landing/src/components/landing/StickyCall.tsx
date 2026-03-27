@@ -60,7 +60,7 @@ function StickyButton({
           rel="noreferrer"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className={`relative flex items-center justify-center w-14 h-14 rounded-full text-white ${colorClass} ${shadowClass} active:scale-90 transition-transform`}
+          className={`relative flex items-center justify-center w-11 h-11 md:w-14 md:h-14 rounded-full text-white ${colorClass} ${shadowClass} active:scale-90 transition-transform`}
         >
           {/* CSS ripple rings — compositor thread, zero JS cost */}
           {[0, 1, 2].map((i) => (
@@ -147,7 +147,7 @@ export default function StickyCall() {
               shadowClass="shadow-2xl shadow-blue-500/40"
               bobDelay="0.4s"
             >
-              <ZaloIcon className="w-8 h-8" />
+              <ZaloIcon className="w-6 h-6 md:w-8 md:h-8" />
             </StickyButton>
 
             {/* Phone */}
@@ -163,7 +163,7 @@ export default function StickyCall() {
                 className="relative z-10"
                 style={{ animation: "phone-shake-cycle 3.2s ease-in-out infinite", willChange: "transform" }}
               >
-                <Phone className="w-6 h-6" fill="white" />
+                <Phone className="w-4 h-4 md:w-6 md:h-6" fill="white" />
               </span>
             </StickyButton>
           </motion.div>
