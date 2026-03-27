@@ -83,11 +83,14 @@ export default function FinalCTA() {
               Dùng thử miễn phí 30 ngày
             </div>
 
-            <h2 className="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-6">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-3">
               Bắt đầu vận hành{" "}
               <span className="text-primary">chuyên nghiệp hơn</span>{" "}
               ngay hôm nay
             </h2>
+            <p className="text-sm text-slate-400 mb-6">
+              Bắt đầu vận hành chuyên nghiệp với phần mềm quản lý trung tâm TopID
+            </p>
             <p className="text-lg text-slate-300 mb-8 leading-relaxed">
               Để lại thông tin — chuyên viên TopID sẽ liên hệ trong <strong className="text-white">vòng 2 giờ</strong> để tư vấn và hỗ trợ setup hệ thống hoàn toàn miễn phí.
             </p>
