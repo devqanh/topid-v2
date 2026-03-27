@@ -617,7 +617,7 @@ function MobileAppSection() {
               </span>
             </h2>
             <p className="text-muted-foreground text-lg mb-8">
-              Ứng dụng di động dành riêng cho nhân viên và quản lý. Mọi tác vụ quan trọng thực hiện ngay trên điện thoại — từ <strong>chat Zalo</strong> với phụ huynh, <strong>điểm danh</strong> đến <strong>thu tiền học phí</strong>.
+              App quản lý trung tâm dành riêng cho nhân viên và quản lý. Mọi tác vụ quan trọng thực hiện ngay trên điện thoại — từ <strong>chat Zalo</strong> với phụ huynh, <strong>điểm danh</strong> đến <strong>thu tiền học phí</strong>.
             </p>
             <ul className="space-y-4 mb-10">
               {features.map((f, i) => (
