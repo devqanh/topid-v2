@@ -41,10 +41,10 @@ export default function PainPoints() {
   const isDesktop = useIsDesktop();
 
   return (
-    <section className="py-24 bg-slate-50 overflow-hidden">
+    <section className="py-16 md:py-24 bg-slate-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-10 md:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -61,14 +61,37 @@ export default function PainPoints() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {/* Mobile: horizontal swipe carousel */}
+        <div className="md:hidden mb-10">
+          <div
+            className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {painPoints.map((point, index) => (
+              <div
+                key={index}
+                className="snap-start shrink-0 w-[72vw] max-w-[260px]"
+              >
+                <Card className="p-5 h-full bg-white border-red-100 group">
+                  <div className="w-11 h-11 bg-red-50 rounded-xl flex items-center justify-center mb-3">
+                    <point.icon className="w-5 h-5 text-red-500" />
+                  </div>
+                  <h3 className="text-base font-bold text-slate-800 mb-1.5">{point.title}</h3>
+                  <p className="text-slate-600 leading-relaxed text-sm">{point.description}</p>
+                </Card>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-xs text-muted-foreground mt-1">← Vuốt để xem thêm →</p>
+        </div>
+
+        {/* Desktop: original grid */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {painPoints.map((point, index) => {
             const col = index % 3;
-            const desktopInitial = isDesktop
-              ? col === 0 ? { opacity: 0, x: -50 }
+            const desktopInitial = col === 0 ? { opacity: 0, x: -50 }
               : col === 2 ? { opacity: 0, x: 50 }
-              : { opacity: 0, y: 40 }
-              : { opacity: 0, y: 20 };
+              : { opacity: 0, y: 40 };
 
             return (
               <motion.div
@@ -77,12 +100,12 @@ export default function PainPoints() {
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: index * 0.1, duration: 0.55, ease: "easeOut" }}
-                whileHover={isDesktop ? { y: -6, scale: 1.02 } : {}}
+                whileHover={{ y: -6, scale: 1.02 }}
               >
                 <Card className="p-6 h-full bg-white hover:shadow-xl transition-all duration-300 border-red-100 hover:border-red-200 group">
                   <motion.div
                     className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-4"
-                    whileHover={isDesktop ? { rotate: [0, -10, 10, -6, 0], scale: 1.1 } : {}}
+                    whileHover={{ rotate: [0, -10, 10, -6, 0], scale: 1.1 }}
                     transition={{ duration: 0.5 }}
                   >
                     <point.icon className="w-6 h-6 text-red-500" />

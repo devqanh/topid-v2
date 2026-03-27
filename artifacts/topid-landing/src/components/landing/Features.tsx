@@ -111,29 +111,22 @@ function TiltCard({ feature, index, isDesktop }: {
       className="h-full"
     >
       <Card
-        className={`p-6 h-full border border-border/50 shadow-sm hover:shadow-lg hover:border-primary/20 transition-all duration-300 group ${feature.accent}`}
+        className={`p-5 h-full border border-border/50 shadow-sm hover:shadow-lg hover:border-primary/20 transition-all duration-300 group ${feature.accent}`}
       >
         <motion.div
-          className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-colors duration-300 ${feature.color}`}
+          className={`w-11 h-11 rounded-xl flex items-center justify-center mb-3 transition-colors duration-300 ${feature.color}`}
           whileHover={isDesktop ? { scale: 1.15, rotate: 5 } : {}}
           transition={{ type: "spring", stiffness: 400, damping: 15 }}
         >
-          <feature.icon className="w-6 h-6" />
+          <feature.icon className="w-5 h-5" />
         </motion.div>
-        <h3 className="text-lg font-bold text-foreground mb-3">{feature.title}</h3>
+        <h3 className="text-base font-bold text-foreground mb-2">{feature.title}</h3>
         <ul className="space-y-1.5">
           {feature.items.map((item, i) => (
-            <motion.li
-              key={i}
-              className="flex items-center gap-2 text-sm text-muted-foreground"
-              initial={isDesktop ? { opacity: 0, x: -8 } : {}}
-              whileInView={isDesktop ? { opacity: 1, x: 0 } : {}}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08 + i * 0.05 + 0.2, duration: 0.35 }}
-            >
+            <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
               <span className="w-1.5 h-1.5 rounded-full bg-primary/60 shrink-0" />
               {item}
-            </motion.li>
+            </li>
           ))}
         </ul>
       </Card>
@@ -145,7 +138,7 @@ export default function Features() {
   const isDesktop = useIsDesktop();
 
   return (
-    <section id="features" className="py-24 bg-white relative overflow-hidden">
+    <section id="features" className="py-16 md:py-24 bg-white relative overflow-hidden">
       {isDesktop && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           {[...Array(4)].map((_, i) => (
@@ -162,7 +155,7 @@ export default function Features() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-10 md:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -179,7 +172,26 @@ export default function Features() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        {/* Mobile: horizontal swipe carousel */}
+        <div className="md:hidden">
+          <div
+            className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {featureCategories.map((feature, index) => (
+              <div
+                key={index}
+                className="snap-start shrink-0 w-[72vw] max-w-[260px]"
+              >
+                <TiltCard feature={feature} index={index} isDesktop={false} />
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-xs text-muted-foreground mt-1">← Vuốt để xem thêm →</p>
+        </div>
+
+        {/* Desktop: original grid */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {featureCategories.map((feature, index) => (
             <TiltCard key={index} feature={feature} index={index} isDesktop={isDesktop} />
           ))}
