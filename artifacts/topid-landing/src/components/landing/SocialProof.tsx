@@ -43,7 +43,7 @@ export default function SocialProof() {
                 className="flex items-center gap-2 text-base font-bold text-slate-300"
               >
                 <span className="w-2 h-2 rounded-full bg-primary inline-block" />
-                {name}
+                <span className="text-slate-500 font-medium">Phần mềm quản lý</span> {name}
               </div>
             ))}
           </motion.div>
