@@ -64,6 +64,9 @@ export default function HowItWorks() {
           <p className="text-lg text-slate-300">
             Không cần kiến thức IT. Giao diện thân thiện, đội ngũ hỗ trợ 1-1 đồng hành cùng bạn.
           </p>
+          <p className="text-sm text-slate-500 mt-2">
+            Phần mềm quản lý trung tâm giúp bạn quản lý học viên, lớp học và học phí dễ dàng hơn bao giờ hết!
+          </p>
         </motion.div>
 
         <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
