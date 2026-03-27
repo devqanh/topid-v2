@@ -153,26 +153,6 @@ export default function Hero() {
                 Dành riêng cho các trung tâm đào tạo thế hệ mới.
               </motion.p>
 
-              {/* Feature bullets — 2×2 grid */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.38, duration: 0.55 }}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8"
-              >
-                {bullets.map(({ icon: Icon, text }, i) => (
-                  <div
-                    key={i}
-                    className={`flex items-center gap-3 rounded-xl px-4 py-3 shadow-sm border ${i === 1 ? "bg-[#fde8d4] border-orange-300" : "bg-white/80 border-orange-100"}`}
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4 text-primary" />
-                    </div>
-                    <span className="text-sm text-slate-700 font-medium leading-tight">{text}</span>
-                  </div>
-                ))}
-              </motion.div>
-
               {/* Extra feature tags */}
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
@@ -313,12 +293,32 @@ export default function Hero() {
                 )}
               </div>
 
+              {/* Feature bullets — moved here for balance */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.55, duration: 0.55 }}
+                className="mt-6 grid grid-cols-2 gap-2"
+              >
+                {bullets.map(({ icon: Icon, text }, i) => (
+                  <div
+                    key={i}
+                    className={`flex items-center gap-2 rounded-xl px-3 py-2.5 border text-xs ${i === 1 ? "bg-[#fde8d4] border-orange-300" : "bg-white/80 border-orange-100"}`}
+                  >
+                    <div className="w-6 h-6 rounded-md bg-orange-50 flex items-center justify-center shrink-0">
+                      <Icon className="w-3.5 h-3.5 text-primary" />
+                    </div>
+                    <span className="text-slate-700 font-medium leading-tight">{text}</span>
+                  </div>
+                ))}
+              </motion.div>
+
               {/* Pricing tag — outside image wrapper, safely below */}
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.5, duration: 0.5 }}
-                className="mt-12 flex justify-center"
+                className="mt-4 flex justify-center"
               >
                 <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-full px-5 py-2.5 shadow-sm">
                   <span className="text-lg">💡</span>
