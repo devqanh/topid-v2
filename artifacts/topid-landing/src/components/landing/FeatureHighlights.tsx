@@ -536,21 +536,11 @@ function CallCenterSection() {
     <section className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Mockup — animated */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-          >
-            <CallCenterMockup sources={sources} />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.1 }}
           >
             <span className="inline-block bg-orange-50 text-primary text-xs font-bold px-3 py-1 rounded-full mb-5 uppercase tracking-widest">
               Tính năng mới
@@ -573,6 +563,16 @@ function CallCenterSection() {
               ))}
             </ul>
             <CTAButton label="Trải nghiệm tổng đài CRM" />
+          </motion.div>
+
+          {/* Mockup — animated */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+          >
+            <CallCenterMockup sources={sources} />
           </motion.div>
         </div>
       </div>
