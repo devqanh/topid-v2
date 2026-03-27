@@ -64,6 +64,7 @@ export default defineConfig({
     allowedHosts: true,
     fs: {
       strict: false,
+      allow: ["/app", path.resolve(import.meta.dirname, "..", "..")],
     },
   },
   preview: {
