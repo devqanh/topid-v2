@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, PlayCircle, X, TrendingUp, Users, FileText, Zap } from "lucide-react";
+import { CheckCircle2, PlayCircle, X, TrendingUp, Users, FileText, Zap } from "lucide-react";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 
 function VideoModal({ onClose }: { onClose: () => void }) {
@@ -57,11 +57,6 @@ const socialProof = [
 export default function Hero() {
   const [showVideo, setShowVideo] = useState(false);
   const isDesktop = useIsDesktop();
-
-  const handlePrimaryCTA = () => {
-    const el = document.getElementById("cta");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <>
@@ -181,21 +176,12 @@ export default function Hero() {
                 className="flex flex-col sm:flex-row gap-3 mb-8"
               >
                 <Button
-                  onClick={handlePrimaryCTA}
+                  onClick={() => setShowVideo(true)}
                   size="lg"
                   className="h-14 px-8 text-base bg-primary hover:bg-primary/90 text-white rounded-full shadow-[0_0_24px_0_rgba(249,115,22,0.4)] hover:shadow-[0_0_36px_0_rgba(249,115,22,0.6)] hover:-translate-y-1 transition-all duration-300 font-bold"
                 >
-                  Dùng thử MIỄN PHÍ 30 ngày
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-                <Button
-                  onClick={() => setShowVideo(true)}
-                  size="lg"
-                  variant="outline"
-                  className="h-14 px-8 text-base rounded-full border-2 border-slate-200 hover:border-primary/50 hover:bg-orange-50 text-foreground transition-all duration-300"
-                >
-                  <PlayCircle className="w-5 h-5 mr-2 text-primary" />
-                  Xem giới thiệu
+                  <PlayCircle className="w-5 h-5 mr-2" />
+                  Video giới thiệu
                 </Button>
               </motion.div>
 
