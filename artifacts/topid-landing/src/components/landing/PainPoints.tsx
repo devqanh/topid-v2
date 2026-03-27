@@ -102,6 +102,9 @@ export default function PainPoints() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
+          <p className="text-slate-500 text-sm mb-4">
+            Đã đến lúc để 1 phần mềm quản lý trung tâm chuyên nghiệp xử lý, hãy xem ngay giải pháp của chúng tôi!
+          </p>
           <Button
             size="lg"
             onClick={() => document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })}
