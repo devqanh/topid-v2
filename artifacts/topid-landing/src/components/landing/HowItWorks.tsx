@@ -30,7 +30,7 @@ export default function HowItWorks() {
   const isDesktop = useIsDesktop();
 
   return (
-    <section id="how-it-works" className="py-24 bg-slate-900 text-white relative overflow-hidden">
+    <section id="how-it-works" className="py-12 md:py-24 bg-slate-900 text-white relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-orange-900/20 via-slate-900 to-slate-900" />
 
       {/* Floating ambient orbs — desktop only */}
@@ -51,7 +51,7 @@ export default function HowItWorks() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-20"
+          className="text-center max-w-3xl mx-auto mb-10 md:mb-20"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -69,7 +69,7 @@ export default function HowItWorks() {
           </p>
         </motion.div>
 
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+        <div ref={ref} className="grid grid-cols-3 gap-4 md:gap-12 relative">
           {/* Animated connector line — desktop only */}
           {isDesktop && (
             <div className="hidden md:block absolute top-10 left-[16%] right-[16%] h-0.5 bg-slate-700 z-0 overflow-hidden">
@@ -99,13 +99,13 @@ export default function HowItWorks() {
             >
               {/* Icon circle with glow */}
               <motion.div
-                className="relative w-20 h-20 mb-6"
+                className="relative w-12 h-12 md:w-20 md:h-20 mb-3 md:mb-6"
                 initial={isDesktop ? { scale: 0.4 } : {}}
                 animate={inView && isDesktop ? { scale: 1 } : isDesktop ? {} : { scale: 1 }}
                 transition={{ delay: step.delay + 0.3, duration: 0.5, type: "spring", stiffness: 280, damping: 18 }}
               >
-                <div className="w-20 h-20 bg-slate-800 border-2 border-primary rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(249,115,22,0.25)]">
-                  <step.icon className="w-8 h-8 text-primary" />
+                <div className="w-12 h-12 md:w-20 md:h-20 bg-slate-800 border-2 border-primary rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(249,115,22,0.25)]">
+                  <step.icon className="w-5 h-5 md:w-8 md:h-8 text-primary" />
                 </div>
                 {/* Ripple — desktop only */}
                 {isDesktop && inView && (
@@ -127,7 +127,7 @@ export default function HowItWorks() {
               </motion.div>
 
               <motion.h3
-                className="text-xl font-bold mb-3"
+                className="text-xs md:text-xl font-bold mb-1 md:mb-3"
                 initial={isDesktop ? { opacity: 0 } : {}}
                 animate={inView && isDesktop ? { opacity: 1 } : {}}
                 transition={{ delay: step.delay + 0.55, duration: 0.4 }}
@@ -135,7 +135,7 @@ export default function HowItWorks() {
                 {step.title}
               </motion.h3>
               <motion.p
-                className="text-slate-400 leading-relaxed text-sm"
+                className="text-slate-400 leading-relaxed text-xs md:text-sm hidden md:block"
                 initial={isDesktop ? { opacity: 0 } : {}}
                 animate={inView && isDesktop ? { opacity: 1 } : {}}
                 transition={{ delay: step.delay + 0.7, duration: 0.4 }}

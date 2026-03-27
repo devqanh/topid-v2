@@ -100,9 +100,9 @@ export default function ComingSoon() {
         </motion.div>
 
         {/* Two-column: features + dashboard preview */}
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-16 items-center">
           {/* Left: feature cards */}
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3 md:gap-4">
             {features.map((f, i) => (
               <motion.div
                 key={i}
@@ -122,13 +122,13 @@ export default function ComingSoon() {
             ))}
           </div>
 
-          {/* Right: dashboard preview */}
+          {/* Right: dashboard preview — desktop only */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-            className="relative"
+            className="relative hidden lg:block"
           >
             {/* Glow ring */}
             <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-violet-500/20 to-blue-500/20 blur-2xl" />

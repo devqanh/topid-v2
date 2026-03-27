@@ -328,14 +328,14 @@ function ExamSection() {
   ];
 
   return (
-    <section className="py-24 bg-white overflow-hidden">
+    <section className="py-12 md:py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-8 md:mb-16"
         >
           <span className="inline-block bg-orange-50 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-widest">
             Tính năng nổi bật
@@ -352,27 +352,27 @@ function ExamSection() {
         </motion.div>
 
         {/* Before / After */}
-        <div className="grid md:grid-cols-2 gap-6 mb-14">
+        <div className="grid grid-cols-2 gap-3 md:gap-6 mb-8 md:mb-14">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="bg-red-50 border border-red-100 rounded-2xl p-8"
+            className="bg-red-50 border border-red-100 rounded-2xl p-4 md:p-8"
           >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
-                <Clock className="w-5 h-5 text-red-500" />
+            <div className="flex items-center gap-2 mb-3 md:mb-6">
+              <div className="w-8 h-8 md:w-10 md:h-10 bg-red-100 rounded-full flex items-center justify-center shrink-0">
+                <Clock className="w-4 h-4 md:w-5 md:h-5 text-red-500" />
               </div>
               <div>
-                <p className="font-bold text-red-600 text-lg">Trước đây...</p>
-                <p className="text-xs text-red-400">Tổng thời gian: 3–5 tiếng/lần thi. Sai sót: thường xuyên.</p>
+                <p className="font-bold text-red-600 text-sm md:text-lg">Trước đây...</p>
+                <p className="text-xs text-red-400 hidden md:block">Tổng thời gian: 3–5 tiếng/lần thi. Sai sót: thường xuyên.</p>
               </div>
             </div>
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {before.map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-red-700">
-                  <X className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-red-700">
+                  <X className="w-3 h-3 md:w-4 md:h-4 text-red-400 shrink-0 mt-0.5" />
                   {item}
                 </li>
               ))}
@@ -384,21 +384,21 @@ function ExamSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="bg-green-50 border border-green-100 rounded-2xl p-8"
+            className="bg-green-50 border border-green-100 rounded-2xl p-4 md:p-8"
           >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                <Zap className="w-5 h-5 text-green-600" />
+            <div className="flex items-center gap-2 mb-3 md:mb-6">
+              <div className="w-8 h-8 md:w-10 md:h-10 bg-green-100 rounded-full flex items-center justify-center shrink-0">
+                <Zap className="w-4 h-4 md:w-5 md:h-5 text-green-600" />
               </div>
               <div>
-                <p className="font-bold text-green-700 text-lg">Bây giờ chỉ cần...</p>
-                <p className="text-xs text-green-500">Tổng thời gian: dưới 5 phút. Sai sót: 0%.</p>
+                <p className="font-bold text-green-700 text-sm md:text-lg">Bây giờ chỉ cần...</p>
+                <p className="text-xs text-green-500 hidden md:block">Tổng thời gian: dưới 5 phút. Sai sót: 0%.</p>
               </div>
             </div>
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {after.map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-green-800">
-                  <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />
+                <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-green-800">
+                  <CheckCircle2 className="w-3 h-3 md:w-4 md:h-4 text-green-500 shrink-0 mt-0.5" />
                   {item}
                 </li>
               ))}
