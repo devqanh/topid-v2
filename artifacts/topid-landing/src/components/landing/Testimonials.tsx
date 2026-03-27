@@ -41,7 +41,7 @@ export default function Testimonials() {
             Đánh giá từ các trung tâm thực tế
           </h2>
           <p className="text-lg text-muted-foreground">
-            Hơn 300 chủ trung tâm đã tin chọn TopID và thấy sự khác biệt rõ ràng.
+            Hơn 300 chủ trung tâm đã tin chọn phần mềm quản lý giáo dục TopID và thấy sự khác biệt rõ ràng.
           </p>
         </div>
 
