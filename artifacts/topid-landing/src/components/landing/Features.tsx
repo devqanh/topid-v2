@@ -172,7 +172,7 @@ export default function Features() {
             Tính năng cốt lõi
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Hệ thống quản lý <span className="text-primary">toàn diện</span>
+            Hệ thống quản lý trung tâm <span className="text-primary">toàn diện</span>
           </h2>
           <p className="text-lg text-muted-foreground">
             Tất cả những gì trung tâm cần để vận hành hiệu quả — trong một nền tảng duy nhất.
