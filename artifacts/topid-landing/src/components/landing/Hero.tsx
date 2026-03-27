@@ -97,13 +97,14 @@ export default function Hero() {
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.1, duration: 0.45 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-orange-200 shadow-sm text-primary font-semibold text-sm mb-7"
+                className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-white border border-orange-200 shadow-sm text-primary font-semibold text-xs sm:text-sm mb-7 whitespace-nowrap"
               >
-                <span className="relative flex h-2.5 w-2.5">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-70" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
                 </span>
-                Được tin dùng bởi <strong>300+ trung tâm</strong> giáo dục
+                <span className="sm:hidden"><strong>300+ trung tâm</strong> tin dùng TopID</span>
+                <span className="hidden sm:inline">Được tin dùng bởi <strong>300+ trung tâm</strong> giáo dục</span>
               </motion.div>
 
               {/* Heading */}
