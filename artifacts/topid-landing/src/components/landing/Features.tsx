@@ -138,7 +138,7 @@ export default function Features() {
   const isDesktop = useIsDesktop();
 
   return (
-    <section id="features" className="py-16 md:py-24 bg-white relative overflow-hidden">
+    <section id="features" className="pt-12 pb-6 md:py-24 bg-white relative overflow-hidden">
       {isDesktop && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           {[...Array(4)].map((_, i) => (
@@ -155,7 +155,7 @@ export default function Features() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-10 md:mb-16"
+          className="text-center max-w-3xl mx-auto mb-6 md:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
