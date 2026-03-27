@@ -112,7 +112,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.18, duration: 0.6 }}
-                className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-foreground leading-[1.22] sm:leading-[1.12] tracking-tight mb-5"
+                className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-foreground leading-[1.35] sm:leading-[1.12] tracking-tight mb-5"
               >
                 Vận hành trung tâm{" "}
                 <br className="hidden sm:block" />
