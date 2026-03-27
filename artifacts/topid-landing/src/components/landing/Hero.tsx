@@ -163,7 +163,7 @@ export default function Hero() {
                 {bullets.map(({ icon: Icon, text }, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-3 bg-[#fde8d4] border border-orange-200 rounded-xl px-4 py-3 shadow-sm"
+                    className={`flex items-center gap-3 rounded-xl px-4 py-3 shadow-sm border ${i === 1 ? "bg-[#fde8d4] border-orange-300" : "bg-white/80 border-orange-100"}`}
                   >
                     <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4 text-primary" />
