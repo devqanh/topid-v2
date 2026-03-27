@@ -139,7 +139,7 @@ export default function ComingSoon() {
               <div className="absolute bottom-4 left-0 right-0 z-20 flex justify-center">
                 <div className="inline-flex items-center gap-2 bg-slate-900/90 border border-white/20 text-white text-sm font-semibold px-5 py-2.5 rounded-full backdrop-blur-sm">
                   <Clock className="w-4 h-4 text-violet-400" />
-                  Đang phát triển — Ra mắt Q3/2025
+                  Đang phát triển — Ra mắt tháng 6/2026
                 </div>
               </div>
               <img
