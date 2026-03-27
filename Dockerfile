@@ -1,20 +1,29 @@
 FROM node:20-alpine
 
-RUN corepack enable && corepack prepare pnpm@9.1.1 --activate
+# Install pnpm
+RUN npm install -g pnpm@9
 
 WORKDIR /app
 
-# Copy workspace config
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json tsconfig.json ./
+# Copy workspace config first (for better Docker cache)
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY tsconfig.base.json tsconfig.json ./
 
-# Copy all workspace packages
-COPY lib/ ./lib/
-COPY scripts/ ./scripts/
-COPY artifacts/ ./artifacts/
-COPY attached_assets/ ./attached_assets/
+# Copy all package.json files to leverage Docker cache for install
+COPY lib/api-client-react/package.json ./lib/api-client-react/
+COPY lib/api-spec/package.json ./lib/api-spec/
+COPY lib/api-zod/package.json ./lib/api-zod/
+COPY lib/db/package.json ./lib/db/
+COPY scripts/package.json ./scripts/
+COPY artifacts/topid-landing/package.json ./artifacts/topid-landing/
+COPY artifacts/api-server/package.json ./artifacts/api-server/
+COPY artifacts/mockup-sandbox/package.json ./artifacts/mockup-sandbox/
 
 # Install dependencies
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --no-frozen-lockfile
+
+# Copy all source code
+COPY . .
 
 # Environment variables
 ENV PORT=5174
@@ -22,5 +31,4 @@ ENV BASE_PATH=/
 
 EXPOSE 5174
 
-# Default: run dev server
 CMD ["pnpm", "--filter", "@workspace/topid-landing", "dev"]
