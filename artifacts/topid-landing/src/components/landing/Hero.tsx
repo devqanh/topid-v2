@@ -253,7 +253,7 @@ export default function Hero() {
                     initial={{ opacity: 0, y: 20, scale: 0.85 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ delay: 1.1, duration: 0.5, type: "spring" }}
-                    className="absolute -bottom-6 -left-6 bg-white px-4 py-3 rounded-2xl shadow-xl border border-orange-100 flex items-center gap-3"
+                    className="absolute bottom-2 -left-6 bg-white px-4 py-3 rounded-2xl shadow-xl border border-orange-100 flex items-center gap-3"
                   >
                     <motion.div
                       animate={{ scale: [1, 1.1, 1] }}
@@ -295,7 +295,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.5, duration: 0.5 }}
-                className="mt-16 flex justify-center"
+                className="mt-8 flex justify-center"
               >
                 <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-full px-5 py-2.5 shadow-sm">
                   <span className="text-lg">💡</span>
