@@ -289,6 +289,21 @@ export default function Hero() {
                   </motion.div>
                 </>
               )}
+
+              {/* Pricing tag below image */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.5, duration: 0.5 }}
+                className="mt-8 flex justify-center"
+              >
+                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-full px-5 py-2.5 shadow-sm">
+                  <span className="text-lg">💡</span>
+                  <span className="text-sm text-slate-600">Quản lý trung tâm chỉ từ</span>
+                  <span className="text-base font-extrabold text-primary">2 triệu/năm</span>
+                  <span className="bg-primary text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wide">Tiết kiệm</span>
+                </div>
+              </motion.div>
             </motion.div>
 
           </div>
