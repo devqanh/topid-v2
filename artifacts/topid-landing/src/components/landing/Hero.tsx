@@ -62,7 +62,7 @@ export default function Hero() {
     <>
       {showVideo && <VideoModal onClose={() => setShowVideo(false)} />}
 
-      <section className="relative pt-28 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+      <section className="relative pt-28 pb-8 lg:pt-44 lg:pb-16 overflow-hidden">
         {/* ── Background layers ── */}
         <div className="absolute inset-0 -z-20 bg-gradient-to-br from-orange-50 via-white to-white" />
         {/* Mesh dots */}
