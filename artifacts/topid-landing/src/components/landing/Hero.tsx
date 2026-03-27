@@ -43,7 +43,7 @@ function VideoModal({ onClose }: { onClose: () => void }) {
 
 const bullets = [
   { icon: Users, text: "Quản lý học viên – lớp học – giáo viên" },
-  { icon: FileText, text: "Tự động tính học phí – xuất hóa đơn điện tử" },
+  { icon: FileText, text: "Tự động tính học phí – XUẤT HÓA ĐƠN ĐIỆN TỬ" },
   { icon: Zap, text: "Nhắn tin Zalo hàng loạt cho phụ huynh" },
   { icon: TrendingUp, text: "Báo cáo doanh thu & vận hành real-time" },
 ];
@@ -163,7 +163,7 @@ export default function Hero() {
                 {bullets.map(({ icon: Icon, text }, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-3 bg-white/80 border border-orange-100 rounded-xl px-4 py-3 shadow-sm"
+                    className="flex items-center gap-3 bg-[#fde8d4] border border-orange-200 rounded-xl px-4 py-3 shadow-sm"
                   >
                     <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4 text-primary" />
