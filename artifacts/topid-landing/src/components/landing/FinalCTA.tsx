@@ -89,7 +89,7 @@ export default function FinalCTA() {
               ngay hôm nay
             </h2>
             <p className="text-sm text-slate-400 mb-6">
-              với phần mềm quản lý trung tâm TopID
+              Với phần mềm quản lý trung tâm TopID
             </p>
 
             <p className="text-lg text-slate-300 mb-8 leading-relaxed">
