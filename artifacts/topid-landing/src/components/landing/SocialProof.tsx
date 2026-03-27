@@ -49,17 +49,24 @@ export default function SocialProof() {
           </motion.div>
         </div>
 
-        {/* Stats pills */}
-        <div className="mt-8 flex flex-wrap justify-center gap-6 text-center">
+        {/* Stats pills — single row, staggered reveal */}
+        <div className="mt-8 flex justify-center gap-2 sm:gap-4">
           {[
             { value: "300+", label: "Trung tâm tin dùng" },
             { value: "7,680+", label: "Học viên quản lý" },
             { value: "76,800+", label: "Hóa đơn đã xử lý" },
           ].map((stat, i) => (
-            <div key={i} className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2">
-              <span className="font-extrabold text-primary text-lg">{stat.value}</span>
-              <span className="text-slate-300 text-sm">{stat.label}</span>
-            </div>
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20, scale: 0.88 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ delay: i * 0.13, duration: 0.45, type: "spring", stiffness: 280, damping: 22 }}
+              className="flex flex-col sm:flex-row items-center sm:gap-2 bg-white/5 border border-white/10 rounded-2xl sm:rounded-full px-3 sm:px-5 py-2.5 sm:py-2 min-w-0 flex-1 sm:flex-none text-center sm:text-left"
+            >
+              <span className="font-extrabold text-primary text-base sm:text-lg leading-tight">{stat.value}</span>
+              <span className="text-slate-400 text-[11px] sm:text-sm leading-tight mt-0.5 sm:mt-0">{stat.label}</span>
+            </motion.div>
           ))}
         </div>
       </div>

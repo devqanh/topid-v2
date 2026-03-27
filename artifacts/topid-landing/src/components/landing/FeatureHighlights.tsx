@@ -229,7 +229,7 @@ function CallCenterMockup({ sources }: { sources: { label: string; sub: string }
 /* ─── Animated step flow ─────────────────────────────────────────────────── */
 function AnimatedSteps({ steps }: { steps: { icon: React.ElementType; label: string; sub: string }[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-60px" });
   const isDesktop = useIsDesktop();
 
   return (
@@ -239,26 +239,77 @@ function AnimatedSteps({ steps }: { steps: { icon: React.ElementType; label: str
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="bg-slate-50 rounded-2xl p-8 mb-10"
+      className="bg-slate-50 rounded-2xl p-6 md:p-8 mb-10"
     >
-      <p className="text-center font-bold text-foreground mb-8 text-lg">Quy trình chỉ 5 bước đơn giản</p>
-      <div className="flex flex-wrap justify-center gap-0">
+      <p className="text-center font-bold text-foreground mb-6 md:mb-8 text-base md:text-lg">
+        Quy trình chỉ 5 bước đơn giản
+      </p>
+
+      {/* ── Mobile: vertical timeline ── */}
+      <div className="flex flex-col gap-0 md:hidden">
+        {steps.map((step, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -18 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ delay: i * 0.15, duration: 0.4, ease: "easeOut" }}
+            className="flex items-start gap-4 relative"
+          >
+            {/* Timeline connector */}
+            <div className="flex flex-col items-center shrink-0">
+              <motion.div
+                className="w-11 h-11 bg-primary/10 rounded-full flex items-center justify-center relative shrink-0"
+                animate={inView ? { backgroundColor: ["rgba(249,115,22,0.1)", "rgba(249,115,22,0.22)", "rgba(249,115,22,0.1)"] } : {}}
+                transition={{ delay: i * 0.15 + 0.3, duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <step.icon className="w-5 h-5 text-primary" />
+                {inView && (
+                  <motion.div
+                    className="absolute inset-0 rounded-full border-2 border-primary/30"
+                    initial={{ scale: 1, opacity: 0.7 }}
+                    animate={{ scale: 1.65, opacity: 0 }}
+                    transition={{ delay: i * 0.15 + 0.5, duration: 1.1, repeat: Infinity, ease: "easeOut" }}
+                  />
+                )}
+              </motion.div>
+              {i < steps.length - 1 && (
+                <motion.div
+                  className="w-0.5 bg-gradient-to-b from-primary/40 to-primary/10 mt-1"
+                  initial={{ height: 0 }}
+                  animate={inView ? { height: 32 } : {}}
+                  transition={{ delay: i * 0.15 + 0.35, duration: 0.3 }}
+                />
+              )}
+            </div>
+            {/* Text */}
+            <div className="pb-6">
+              <span className="inline-block text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-1 uppercase tracking-wide">
+                Bước {i + 1}
+              </span>
+              <p className="font-bold text-sm text-foreground leading-tight">{step.label}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{step.sub}</p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* ── Desktop: horizontal flow ── */}
+      <div className="hidden md:flex flex-wrap justify-center gap-0">
         {steps.map((step, i) => (
           <div key={i} className="flex items-center">
             <motion.div
               className="flex flex-col items-center text-center w-32"
-              initial={isDesktop ? { opacity: 0, scale: 0.6 } : {}}
-              animate={inView && isDesktop ? { opacity: 1, scale: 1 } : isDesktop ? {} : { opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: i * 0.18, duration: 0.4, type: "spring", stiffness: 260, damping: 20 }}
             >
               <motion.div
                 className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 relative"
-                animate={inView && isDesktop ? { backgroundColor: ["rgba(249,115,22,0.1)", "rgba(249,115,22,0.25)", "rgba(249,115,22,0.1)"] } : {}}
+                animate={inView ? { backgroundColor: ["rgba(249,115,22,0.1)", "rgba(249,115,22,0.25)", "rgba(249,115,22,0.1)"] } : {}}
                 transition={{ delay: i * 0.18 + 0.4, duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
               >
                 <step.icon className="w-6 h-6 text-primary" />
-                {/* Ripple ring — desktop only */}
-                {isDesktop && inView && (
+                {inView && (
                   <motion.div
                     className="absolute inset-0 rounded-full border-2 border-primary/30"
                     initial={{ scale: 1, opacity: 0.8 }}
@@ -273,8 +324,8 @@ function AnimatedSteps({ steps }: { steps: { icon: React.ElementType; label: str
 
             {i < steps.length - 1 && (
               <motion.div
-                initial={isDesktop ? { opacity: 0, scaleX: 0 } : {}}
-                animate={inView && isDesktop ? { opacity: 1, scaleX: 1 } : isDesktop ? {} : { opacity: 1 }}
+                initial={{ opacity: 0, scaleX: 0 }}
+                animate={inView ? { opacity: 1, scaleX: 1 } : {}}
                 transition={{ delay: i * 0.18 + 0.25, duration: 0.3 }}
                 style={{ originX: 0 }}
                 className="mx-1 mb-6 shrink-0"
