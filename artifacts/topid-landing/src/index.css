@@ -166,6 +166,10 @@
   animation: ring-pulse 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
 }
 
+@media (max-width: 767px) {
+  .btn-ripple { display: none; }
+}
+
 .btn-bob {
   will-change: transform;
   animation: btn-bob 2.4s ease-in-out infinite;

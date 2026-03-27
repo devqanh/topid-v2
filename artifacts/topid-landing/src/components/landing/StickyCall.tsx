@@ -186,10 +186,10 @@ export default function StickyCall() {
                 const el = document.getElementById("cta");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full flex items-center justify-center gap-2 bg-primary text-white font-bold text-base py-4 rounded-2xl shadow-[0_4px_24px_0_rgba(249,115,22,0.45)] active:scale-95 transition-transform"
+              className="w-full flex items-center justify-center gap-2 bg-primary text-white font-bold text-sm py-3 rounded-xl shadow-[0_4px_20px_0_rgba(249,115,22,0.4)] active:scale-95 transition-transform"
             >
-              <span>Dùng thử miễn phí ngay</span>
-              <ChevronRight className="w-5 h-5" />
+              <span>Nhận tư vấn miễn phí</span>
+              <ChevronRight className="w-4 h-4" />
             </button>
           </motion.div>
         )}
