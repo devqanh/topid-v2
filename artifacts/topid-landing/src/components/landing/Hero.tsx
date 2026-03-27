@@ -173,6 +173,26 @@ export default function Hero() {
                 ))}
               </motion.div>
 
+              {/* Extra feature tags */}
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.44, duration: 0.45 }}
+                className="flex flex-wrap gap-2 mb-6"
+              >
+                {["Sổ kế toán", "Hóa đơn điện tử", "Chữ ký số"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1.5 bg-green-50 border border-green-200 text-green-700 text-xs font-semibold px-3 py-1.5 rounded-full"
+                  >
+                    <svg className="w-3 h-3 shrink-0" viewBox="0 0 12 12" fill="none">
+                      <path d="M2 6l3 3 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {tag}
+                  </span>
+                ))}
+              </motion.div>
+
               {/* CTA buttons */}
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
