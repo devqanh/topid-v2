@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Users, TrendingUp, Clock, ArrowRight } from "lucide-react";
+import config from "@/config";
 
 export default function FinalCTA() {
   const [form, setForm] = useState({ name: "", phone: "", center: "", size: "" });
@@ -12,7 +13,7 @@ export default function FinalCTA() {
     e.preventDefault();
     setLoading(true);
 
-    const webhookUrl = import.meta.env.VITE_DISCORD_WEBHOOK_URL;
+    const webhookUrl = config.discordWebhookUrl;
     if (webhookUrl) {
       const sizeLabel: Record<string, string> = {
         "under50": "Dưới 50 học viên",
