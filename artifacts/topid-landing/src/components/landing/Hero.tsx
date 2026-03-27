@@ -19,15 +19,17 @@ function VideoModal({ onClose }: { onClose: () => void }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 20 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="relative w-full max-w-4xl aspect-video rounded-2xl overflow-hidden shadow-2xl"
+          className="relative w-[320px] sm:w-[360px] rounded-2xl overflow-hidden shadow-2xl"
+          style={{ aspectRatio: "267/476" }}
           onClick={(e) => e.stopPropagation()}
         >
           <iframe
-            src="https://www.youtube.com/embed/o2zI19DfqKY?autoplay=1&rel=0"
+            src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F918228247516321%2F&show_text=false&width=267&t=0"
             title="Giới thiệu TopID"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
             allowFullScreen
             className="w-full h-full"
+            style={{ border: "none" }}
           />
           <button
             onClick={onClose}
