@@ -31,9 +31,9 @@ export default function Testimonials() {
   ];
 
   return (
-    <section id="testimonials" className="pt-24 pb-10 bg-slate-50">
+    <section id="testimonials" className="pt-16 md:pt-24 pb-10 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
           <span className="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">
             Đánh giá thực tế
           </span>
@@ -45,7 +45,46 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Mobile: horizontal swipe carousel */}
+        <div className="md:hidden">
+          <div
+            className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {reviews.map((review, index) => (
+              <div key={index} className="snap-start shrink-0 w-[80vw] max-w-[300px]">
+                <Card className="p-5 h-full bg-white border-none shadow-lg shadow-slate-200/50 flex flex-col justify-between relative overflow-hidden">
+                  <div className="absolute top-3 right-3 opacity-10">
+                    <Quote className="w-10 h-10 text-primary" />
+                  </div>
+                  <div>
+                    <div className="flex gap-1 mb-3 text-yellow-400">
+                      {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}
+                    </div>
+                    <div className="inline-block bg-green-50 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full mb-3 border border-green-100">
+                      {review.highlight}
+                    </div>
+                    <p className="text-slate-700 leading-relaxed mb-4 text-sm">
+                      "{review.content}"
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
+                    <img src={review.image} alt={review.name} className="w-10 h-10 rounded-full object-cover border-2 border-primary/20" />
+                    <div>
+                      <h4 className="font-bold text-foreground text-sm">{review.name}</h4>
+                      <p className="text-xs text-muted-foreground">{review.role}</p>
+                      <p className="text-xs text-primary font-medium">{review.meta}</p>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-xs text-muted-foreground mt-1">← Vuốt để xem thêm →</p>
+        </div>
+
+        {/* Desktop: 3-col grid */}
+        <div className="hidden md:grid md:grid-cols-3 gap-8">
           {reviews.map((review, index) => (
             <motion.div
               key={index}
@@ -58,28 +97,19 @@ export default function Testimonials() {
                 <div className="absolute top-4 right-4 opacity-10">
                   <Quote className="w-16 h-16 text-primary" />
                 </div>
-                
                 <div>
                   <div className="flex gap-1 mb-4 text-yellow-400">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
+                    {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
                   </div>
-                  
                   <div className="inline-block bg-green-50 text-green-700 text-xs font-bold px-3 py-1 rounded-full mb-4 border border-green-100">
                     {review.highlight}
                   </div>
-                  
                   <p className="text-slate-700 leading-relaxed mb-6 text-sm">
                     "{review.content}"
                   </p>
                 </div>
                 <div className="flex items-center gap-4 pt-4 border-t border-slate-100">
-                  <img 
-                    src={review.image} 
-                    alt={review.name} 
-                    className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
-                  />
+                  <img src={review.image} alt={review.name} className="w-12 h-12 rounded-full object-cover border-2 border-primary/20" />
                   <div>
                     <h4 className="font-bold text-foreground text-sm">{review.name}</h4>
                     <p className="text-xs text-muted-foreground">{review.role}</p>

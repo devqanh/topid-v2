@@ -442,7 +442,7 @@ function AIChatbotSection() {
   ];
 
   return (
-    <section className="py-24 bg-gradient-to-br from-slate-900 to-gray-950 text-white overflow-hidden">
+    <section className="py-12 md:py-24 bg-gradient-to-br from-slate-900 to-gray-950 text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -458,12 +458,12 @@ function AIChatbotSection() {
               AI Chatbot —{" "}
               <span className="text-orange-300">Trợ lý tư vấn 24/7</span>
             </h2>
-            <p className="text-slate-300 text-lg mb-8">
+            <p className="text-slate-300 text-sm md:text-lg mb-4 md:mb-8">
               Trung tâm tự <strong className="text-white">đào tạo AI theo kịch bản riêng</strong> để chatbot tư vấn chuyên nghiệp như nhân viên thật. Phụ huynh nhắn tin lúc <strong className="text-white">nửa đêm</strong> vẫn được trả lời ngay.
             </p>
-            <ul className="space-y-3 mb-10">
+            <ul className="space-y-2 md:space-y-3 mb-5 md:mb-10">
               {features.map((f, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-slate-300">
+                <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-slate-300">
                   <CheckCircle2 className="w-4 h-4 text-orange-300 shrink-0 mt-0.5" />
                   {f}
                 </li>
@@ -533,9 +533,9 @@ function CallCenterSection() {
   ];
 
   return (
-    <section className="py-24 bg-white overflow-hidden">
+    <section className="py-12 md:py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -551,13 +551,13 @@ function CallCenterSection() {
                 chuyên nghiệp
               </span>
             </h2>
-            <p className="text-muted-foreground text-lg mb-8">
+            <p className="text-muted-foreground text-sm md:text-lg mb-4 md:mb-8">
               Đấu nối nhiều số về <strong>1 tổng đài duy nhất</strong>. Ghi âm tự động, hiển thị <strong>brandname trung tâm</strong> — chuyên nghiệp ngay từ giây đầu tiên.
             </p>
-            <ul className="space-y-4 mb-10">
+            <ul className="space-y-2 md:space-y-4 mb-5 md:mb-10">
               {features.map((f, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-slate-700">
+                  <CheckCircle2 className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary shrink-0 mt-0.5" />
                   {f}
                 </li>
               ))}
@@ -598,7 +598,7 @@ function MobileAppSection() {
   ];
 
   return (
-    <section className="py-24 bg-slate-50 overflow-hidden">
+    <section className="py-12 md:py-24 bg-slate-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -616,13 +616,13 @@ function MobileAppSection() {
                 Android & iOS
               </span>
             </h2>
-            <p className="text-muted-foreground text-lg mb-8">
+            <p className="text-muted-foreground text-sm md:text-lg mb-4 md:mb-8">
               App quản lý trung tâm dành riêng cho nhân viên và quản lý. Mọi tác vụ quan trọng thực hiện ngay trên điện thoại — từ <strong>chat Zalo</strong> với phụ huynh, <strong>điểm danh</strong> đến <strong>thu tiền học phí</strong>.
             </p>
-            <ul className="space-y-4 mb-10">
+            <ul className="space-y-2 md:space-y-4 mb-5 md:mb-10">
               {features.map((f, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-slate-700">
+                  <CheckCircle2 className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary shrink-0 mt-0.5" />
                   {f}
                 </li>
               ))}
