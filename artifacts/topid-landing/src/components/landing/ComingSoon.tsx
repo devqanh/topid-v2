@@ -102,7 +102,30 @@ export default function ComingSoon() {
         {/* Two-column: features + dashboard preview */}
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-16 items-center">
           {/* Left: feature cards */}
-          <div className="grid grid-cols-2 gap-3 md:gap-4">
+
+          {/* Mobile: horizontal swipe carousel */}
+          <div className="lg:hidden">
+            <div
+              className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
+              {features.map((f, i) => (
+                <div key={i} className="snap-start shrink-0 w-[72vw] max-w-[280px]">
+                  <div className="bg-white/5 border border-white/10 rounded-2xl p-5 h-full hover:bg-white/10 transition-colors duration-200">
+                    <div className={`inline-flex items-center justify-center w-10 h-10 rounded-xl ${f.bg} mb-3`}>
+                      <f.icon className={`w-5 h-5 ${f.color}`} />
+                    </div>
+                    <h3 className="text-white font-bold text-sm mb-1.5 leading-snug">{f.title}</h3>
+                    <p className="text-slate-400 text-xs leading-relaxed">{f.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="text-center text-xs text-slate-500 mt-1">← Vuốt để xem thêm →</p>
+          </div>
+
+          {/* Desktop: 2x2 grid */}
+          <div className="hidden lg:grid grid-cols-2 gap-4">
             {features.map((f, i) => (
               <motion.div
                 key={i}
