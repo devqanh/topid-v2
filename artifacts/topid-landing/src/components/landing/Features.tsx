@@ -138,7 +138,7 @@ export default function Features() {
   const isDesktop = useIsDesktop();
 
   return (
-    <section id="features" className="pt-12 pb-6 md:py-24 bg-white relative overflow-hidden">
+    <section id="features" className="pt-12 pb-6 md:pt-24 md:pb-12 bg-white relative overflow-hidden">
       {isDesktop && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           {[...Array(4)].map((_, i) => (

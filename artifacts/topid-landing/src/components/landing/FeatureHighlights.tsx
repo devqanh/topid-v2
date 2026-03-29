@@ -380,7 +380,7 @@ function ExamSection() {
   ];
 
   return (
-    <section className="py-12 md:py-24 bg-white overflow-hidden">
+    <section className="pt-6 md:pt-12 pb-12 md:pb-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -867,7 +867,7 @@ function SalarySection() {
   ];
 
   return (
-    <section className="py-12 md:py-24 bg-white overflow-hidden">
+    <section className="pt-12 md:pt-24 pb-8 md:pb-12 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
 
