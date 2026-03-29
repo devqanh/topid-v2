@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import {
   GraduationCap, Clock, CheckCircle2, ArrowRight,
   Brain, MessageCircle, Phone, Smartphone,
-  X, Zap, TrendingUp, Star
+  X, Zap, TrendingUp, Star,
+  DollarSign, QrCode, UserCheck, Calculator, BadgeCheck, AlertCircle
 } from "lucide-react";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 
@@ -753,12 +754,196 @@ function MobileAppSection() {
   );
 }
 
+/* ─── 5. Tính lương Giáo viên & Nhân viên ──────────────────────────────── */
+function SalaryMockup() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: false, margin: "-80px" });
+  const [approvedIdx, setApprovedIdx] = useState(-1);
+
+  const teachers = [
+    { name: "Nguyễn Thị Lan", role: "GV Tiếng Anh", sessions: 22, rate: 150000, bonus: 200000 },
+    { name: "Trần Minh Tuấn", role: "GV Toán tư duy", sessions: 18, rate: 180000, bonus: 0 },
+    { name: "Lê Thu Hà", role: "Trợ giảng", sessions: 15, rate: 100000, bonus: 100000 },
+  ];
+
+  useEffect(() => {
+    if (!inView) { setApprovedIdx(-1); return; }
+    let cancelled = false;
+    const run = async () => {
+      for (let i = 0; i < teachers.length; i++) {
+        if (cancelled) return;
+        await new Promise(r => setTimeout(r, 900 + i * 600));
+        if (cancelled) return;
+        setApprovedIdx(i);
+      }
+    };
+    run();
+    return () => { cancelled = true; };
+  }, [inView]);
+
+  return (
+    <div ref={ref} className="bg-white rounded-2xl shadow-2xl shadow-green-900/10 border border-green-100 overflow-hidden">
+      {/* Header */}
+      <div className="bg-gradient-to-r from-green-600 to-emerald-500 px-5 py-4 flex items-center justify-between">
+        <div>
+          <p className="text-white/80 text-xs font-medium">Kỳ lương tháng 3/2026</p>
+          <p className="text-white font-bold text-base">Bảng lương giáo viên</p>
+        </div>
+        <div className="flex items-center gap-1.5 bg-white/20 rounded-full px-3 py-1">
+          <span className="w-2 h-2 rounded-full bg-yellow-300 animate-pulse" />
+          <span className="text-white text-xs font-semibold">Chờ duyệt</span>
+        </div>
+      </div>
+
+      {/* Rows */}
+      <div className="divide-y divide-slate-100">
+        {teachers.map((t, i) => {
+          const total = t.sessions * t.rate + t.bonus;
+          const approved = approvedIdx >= i;
+          return (
+            <motion.div
+              key={i}
+              className="px-5 py-3.5 flex items-center gap-3"
+              initial={{ opacity: 0, x: 20 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
+              transition={{ delay: i * 0.18, duration: 0.4 }}
+            >
+              <div className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center shrink-0 text-green-700 font-bold text-sm">
+                {t.name.split(" ").pop()![0]}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-sm text-slate-800 truncate">{t.name}</p>
+                <p className="text-xs text-slate-400">{t.role} · {t.sessions} buổi</p>
+              </div>
+              <div className="text-right shrink-0">
+                <p className="font-bold text-sm text-slate-800">{(total / 1000000).toFixed(1)}tr</p>
+                <AnimatePresence>
+                  {approved ? (
+                    <motion.span
+                      key="approved"
+                      initial={{ opacity: 0, scale: 0.7 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="inline-flex items-center gap-1 text-[10px] font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-full"
+                    >
+                      <CheckCircle2 className="w-2.5 h-2.5" /> Đã duyệt
+                    </motion.span>
+                  ) : (
+                    <span className="text-[10px] text-orange-500 font-medium">Chờ duyệt</span>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Footer: QR + total */}
+      <div className="px-5 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
+        <div>
+          <p className="text-xs text-slate-400">Tổng chi lương</p>
+          <p className="text-lg font-extrabold text-green-600">14.6 triệu đồng</p>
+        </div>
+        <motion.div
+          className="flex items-center gap-2 bg-green-600 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer"
+          animate={{ scale: [1, 1.04, 1] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <QrCode className="w-4 h-4" />
+          QR Chuyển khoản
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function SalarySection() {
+  const features = [
+    "Tự động tính từ dữ liệu điểm danh — không nhập tay, không đếm thiếu buổi",
+    "Đa phương thức: lương/buổi, % doanh thu lớp, hoa hồng sales",
+    "Phát hiện tự động các buổi thiếu điểm danh trước khi chốt lương",
+    "GV tự duyệt phiếu lương qua Zalo — không cần tài khoản, không cài app",
+    "QR VietQR tích hợp sẵn — mở ngân hàng quét là xong",
+    "Workflow Nháp → Tính → Duyệt → Chốt — toàn vẹn, không ai sửa sau khi chốt",
+  ];
+
+  return (
+    <section className="py-12 md:py-24 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
+
+          {/* Left: content */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+          >
+            <span className="inline-block bg-green-50 text-green-700 text-xs font-bold px-3 py-1 rounded-full mb-5 uppercase tracking-widest border border-green-100">
+              Tính lương thông minh
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4 leading-tight">
+              Tính lương GV & nhân viên{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-500">
+                tự động hoàn toàn
+              </span>
+            </h2>
+            <p className="text-muted-foreground text-sm md:text-lg mb-4 md:mb-8">
+              Hệ thống đọc trực tiếp từ bảng điểm danh, tính lương chính xác cho từng giáo viên và nhân viên sales — gửi phiếu lương qua <strong>Zalo</strong>, thanh toán bằng <strong>QR VietQR</strong>, chốt lương minh bạch không tranh cãi.
+            </p>
+            <ul className="space-y-2 md:space-y-3 mb-5 md:mb-10">
+              {features.map((f, i) => (
+                <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-slate-700">
+                  <CheckCircle2 className="w-3.5 h-3.5 md:w-4 md:h-4 text-green-500 shrink-0 mt-0.5" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+
+            {/* Highlight stats */}
+            <div className="flex flex-wrap gap-3 mb-8">
+              {[
+                { icon: Calculator, label: "Tự động 100%", sub: "từ điểm danh" },
+                { icon: UserCheck, label: "GV tự duyệt", sub: "qua Zalo" },
+                { icon: QrCode, label: "QR VietQR", sub: "chuyển khoản" },
+              ].map(({ icon: Icon, label, sub }, i) => (
+                <div key={i} className="flex items-center gap-2.5 bg-green-50 border border-green-100 rounded-xl px-3.5 py-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 text-green-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-800">{label}</p>
+                    <p className="text-[10px] text-slate-500">{sub}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <CTAButton label="Xem demo tính lương tự động" />
+          </motion.div>
+
+          {/* Right: animated payroll mockup */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+          >
+            <SalaryMockup />
+          </motion.div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ─── Export ─────────────────────────────────────────────────────────────── */
 export default function FeatureHighlights() {
   return (
     <>
       <ExamSection />
       <AIChatbotSection />
+      <SalarySection />
       <CallCenterSection />
       <MobileAppSection />
     </>

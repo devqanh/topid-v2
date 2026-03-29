@@ -1,0 +1,32 @@
+Tính năng nổi bật
+1. Tự động tính lương từ dữ liệu điểm danh
+Hệ thống đọc trực tiếp từ bảng điểm danh, đếm chính xác số buổi mỗi giáo viên đã dạy (cả GV chính lẫn trợ giảng), nhân với đơn giá đã cấu hình. Không cần nhập tay, không sợ đếm thiếu buổi.
+
+2. Đa phương thức tính linh hoạt
+
+Giáo viên: Lương cứng + đơn giá/buổi, hoặc % doanh thu lớp học
+Nhân viên Sales: Lương cứng + % hoa hồng doanh thu, hoặc thưởng cố định theo đơn hàng
+Mỗi nhân viên cấu hình riêng, dễ dàng mở rộng thêm phương thức mới
+3. Phát hiện buổi thiếu điểm danh
+Tự động so sánh lịch dạy với dữ liệu điểm danh, liệt kê chính xác những buổi giáo viên quên chấm công hoặc buổi bị hủy chưa cập nhật. Không để sót, không để thừa.
+
+4. Giáo viên tự duyệt phiếu lương qua link
+Gửi link phiếu lương cho từng GV qua Zalo/tin nhắn. GV mở trên điện thoại, xem chi tiết từng buổi dạy, bấm "Duyệt" nếu đúng hoặc gửi ý kiến nếu có thắc mắc. Không cần tài khoản, không cần cài app.
+
+5. Push notification nhắc duyệt
+Một nút bấm gửi thông báo đến tất cả GV qua app mobile. GV nhận notification, bấm vào là thấy ngay phiếu lương chi tiết, duyệt tại chỗ.
+
+6. QR chuyển khoản VietQR tích hợp
+Mỗi nhân viên cấu hình sẵn tài khoản ngân hàng. Khi chốt lương, bấm nút QR là hiện mã chuyển tiền có sẵn số tiền + nội dung. Mở app ngân hàng quét là xong, không cần gõ số tài khoản.
+
+7. Điều chỉnh lương minh bạch
+Cộng thưởng, trừ phạt đều ghi rõ lý do. GV nhìn thấy từng khoản điều chỉnh trên phiếu lương. Mọi thay đổi đều có dấu vết.
+
+8. Đối soát chi tiết từng buổi dạy
+Danh sách đầy đủ: ngày, lớp, vai trò (GV chính/trợ giảng), đơn giá. Gộp chung với buổi thiếu điểm danh, sắp xếp theo ngày, có nhãn trạng thái rõ ràng. GV đối chiếu dễ dàng, quản lý kiểm tra nhanh.
+
+9. Workflow chuyên nghiệp: Nháp → Tính → Duyệt → Chốt
+Tạo kỳ lương (theo tháng, nửa tháng, hoặc tùy chọn) → Tính tự động → Rà soát & điều chỉnh → GV duyệt → Chốt. Sau khi chốt không ai sửa được, đảm bảo toàn vẹn dữ liệu.
+
+10. Hỗ trợ cả Giáo viên lẫn Sales trong cùng 1 bảng lương
+Một kỳ lương tính cho tất cả: giáo viên theo buổi dạy, sales theo doanh thu/đơn hàng. Nhìn tổng quan cả trung tâm trên 1 màn hình, phân biệt rõ loại nhân viên.
