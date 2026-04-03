@@ -45,6 +45,10 @@ export default function FinalCTA() {
       }
     }
 
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Lead");
+    }
+
     setLoading(false);
     setSubmitted(true);
   };
