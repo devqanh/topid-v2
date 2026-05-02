@@ -20,8 +20,12 @@ export default function Footer() {
               Phần mềm quản lý trung tâm toàn diện dành riêng cho các trung tâm đào tạo thế hệ mới. Tự động hóa 80% quy trình vận hành.
             </p>
             <div className="flex gap-4">
-              {[Facebook, Instagram, Linkedin].map((Icon, i) => (
-                <a key={i} href="https://topid.vn" target="_blank" rel="noreferrer"
+              {[
+                { Icon: Facebook, href: "https://www.facebook.com/topid.vn" },
+                { Icon: Instagram, href: "https://topid.vn" },
+                { Icon: Linkedin, href: "https://topid.vn" },
+              ].map(({ Icon, href }, i) => (
+                <a key={i} href={href} target="_blank" rel="noreferrer"
                   className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
                   <Icon className="w-5 h-5" />
                 </a>
