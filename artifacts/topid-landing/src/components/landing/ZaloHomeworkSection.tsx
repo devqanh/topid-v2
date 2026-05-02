@@ -318,15 +318,15 @@ export default function ZaloHomeworkSection() {
           transition={{ duration: 0.55 }}
         >
           <span className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-widest">
-            <div className="w-4 h-4 bg-[#0068ff] rounded-sm flex items-center justify-center">
+            <div className="w-4 h-4 bg-[#0068ff] rounded-full flex items-center justify-center">
               <span className="text-white text-[7px] font-black">Z</span>
             </div>
-            Tích hợp Zalo
+            Tích hợp Zalo Cá Nhân
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4 leading-tight">
             Giao bài tập qua{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0068ff] to-blue-400">
-              Zalo Nhóm & Cá nhân
+            <span className="text-[#0068ff]">
+              Zalo Nhóm
             </span>
           </h2>
           <p className="text-base md:text-lg text-muted-foreground">
