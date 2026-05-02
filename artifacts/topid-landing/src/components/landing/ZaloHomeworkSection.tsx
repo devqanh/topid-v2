@@ -10,40 +10,40 @@ import { Button } from "@/components/ui/button";
 const features = [
   {
     icon: Send,
-    color: "bg-blue-50 text-blue-600",
-    activeColor: "bg-blue-600 text-white",
+    iconBg: "#dbeafe",
+    iconColor: "#2563eb",
     borderColor: "border-blue-200",
     title: "Giao bài tập dễ dàng",
     desc: "Gửi bài tập đến cả nhóm Zalo chỉ với vài thao tác đơn giản",
   },
   {
     icon: Video,
-    color: "bg-green-50 text-green-600",
-    activeColor: "bg-green-600 text-white",
+    iconBg: "#dcfce7",
+    iconColor: "#16a34a",
     borderColor: "border-green-200",
     title: "Tự động thu thập",
     desc: "Video, hình ảnh, file âm thanh từ học sinh trong nhóm",
   },
   {
     icon: ClipboardCheck,
-    color: "bg-purple-50 text-purple-600",
-    activeColor: "bg-purple-600 text-white",
+    iconBg: "#f3e8ff",
+    iconColor: "#9333ea",
     borderColor: "border-purple-200",
     title: "Chấm điểm tập trung",
     desc: "Xem và chấm điểm tất cả bài tập trên một giao diện",
   },
   {
     icon: Bell,
-    color: "bg-orange-50 text-orange-600",
-    activeColor: "bg-orange-600 text-white",
+    iconBg: "#ffedd5",
+    iconColor: "#ea580c",
     borderColor: "border-orange-200",
     title: "Nhắc nhở tự động",
     desc: "Nhắc học sinh chưa làm bài trong nhóm Zalo",
   },
   {
     icon: BarChart2,
-    color: "bg-red-50 text-red-600",
-    activeColor: "bg-red-600 text-white",
+    iconBg: "#fee2e2",
+    iconColor: "#dc2626",
     borderColor: "border-red-200",
     title: "Thống kê & Báo cáo",
     desc: "Theo dõi tiến độ và kết quả học tập của cả nhóm",
@@ -345,7 +345,10 @@ export default function ZaloHomeworkSection() {
               transition={{ delay: i * 0.08, duration: 0.45 }}
               className={`bg-white rounded-2xl p-4 border shadow-sm hover:shadow-md transition-all duration-300 group cursor-default ${f.borderColor}`}
             >
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-colors duration-300 ${f.color} group-hover:${f.activeColor}`}>
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-all duration-300"
+                style={{ backgroundColor: f.iconBg, color: f.iconColor }}
+              >
                 <f.icon className="w-5 h-5" />
               </div>
               <p className="font-bold text-xs md:text-sm text-foreground leading-tight mb-1">{f.title}</p>
