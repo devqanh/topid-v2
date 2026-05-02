@@ -14,6 +14,7 @@ import FinalCTA from "@/components/landing/FinalCTA";
 import PaymentSection from "@/components/landing/PaymentSection";
 import ComingSoon from "@/components/landing/ComingSoon";
 import StickyCall from "@/components/landing/StickyCall";
+import ZaloHomeworkSection from "@/components/landing/ZaloHomeworkSection";
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
         <PainPoints />
         <Features />
         <FeatureHighlights />
+        <ZaloHomeworkSection />
         <HowItWorks />
         <Stats />
         <FinalCTA />
