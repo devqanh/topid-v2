@@ -78,13 +78,22 @@ export default function Footer() {
 
         </div>
 
-        <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} TopID.vn. All rights reserved.
-          </p>
-          <div className="flex gap-6 text-sm text-slate-500">
-            <a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Chính sách bảo mật</a>
-            <a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Điều khoản sử dụng</a>
+        <div className="border-t border-slate-800 pt-8 flex flex-col gap-3">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+            <div className="space-y-1">
+              <p className="text-sm font-semibold text-slate-300 uppercase tracking-wide">
+                Công ty Cổ phần Công nghệ TopID
+              </p>
+              <p className="text-xs text-slate-500">
+                Mã số thuế: <span className="text-slate-400 font-medium">0111476330</span>
+                <span className="mx-2 text-slate-700">•</span>
+                © {new Date().getFullYear()} TopID.vn. All rights reserved.
+              </p>
+            </div>
+            <div className="flex gap-6 text-sm text-slate-500">
+              <a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Chính sách bảo mật</a>
+              <a href="https://topid.vn" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Điều khoản sử dụng</a>
+            </div>
           </div>
         </div>
       </div>
